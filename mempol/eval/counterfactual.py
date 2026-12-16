@@ -182,8 +182,11 @@ async def per_op_counterfactual(
 
     mut_indices = _classify_ops(ops_log)
     if not mut_indices:
-        # All ops were lookups/noops — no counterfactual signal possible.
-        return PerOpReward(trajectory_reward=0.0,
+        # All ops were lookups/noops. The env only emits turns whose battery
+        # evidence demands a write, so universal-noop is a wrong answer here,
+        # not a safe one — a small negative breaks the all-noop symmetry that
+        # gives GRPO zero variance across the group.
+        return PerOpReward(trajectory_reward=-0.02,
                             n_ablated=0, n_battery=len(battery))
 
     # 1. Score the full trajectory once.

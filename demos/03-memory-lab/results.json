@@ -1,0 +1,806 @@
+{
+  "model": "gpt-5-mini",
+  "results": [
+    {
+      "approach": "0 no-memory",
+      "q": "Where does the user live?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "I don\u2019t have that information.",
+      "ok": false,
+      "gold": "NYC"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "What is the user's diet?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "I don't have information about your diet.",
+      "ok": false,
+      "gold": "pescatarian"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "What is the user's cat's name?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "I don't know \u2014 you haven't told me your cat's name.",
+      "ok": false,
+      "gold": "Miso"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "What hobby is the user into?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "I don't know \u2014 you haven't told me what hobby you're into.",
+      "ok": false,
+      "gold": "rock climbing"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "Where did the user live?",
+      "T": "May",
+      "type": "as-of-past",
+      "answer": "I don\u2019t have enough context to determine where the user lived as of May.",
+      "ok": false,
+      "gold": "Boston (moved Aug)"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "What was the user's diet?",
+      "T": "Mar",
+      "type": "as-of-past",
+      "answer": "I don't have enough information to determine the user's diet.",
+      "ok": false,
+      "gold": "vegetarian (changed Jul)"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "Was the user in a relationship?",
+      "T": "Jul",
+      "type": "as-of-past",
+      "answer": "I\u2019m not sure which user you mean \u2014 please tell me which person or provide more context so I can answer.",
+      "ok": false,
+      "gold": "yes, Alex (broke up Sep)"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "Where did the user work?",
+      "T": "Jun",
+      "type": "as-of-past",
+      "answer": "I\u2019m missing context \u2014 please tell me which user or provide the r\u00e9sum\u00e9/profile you\u2019re asking about so I can say where they worked.",
+      "ok": false,
+      "gold": "fintech startup"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "Is the user dating Alex?",
+      "T": "Dec",
+      "type": "negation",
+      "answer": "I don\u2019t have information about your personal relationships, so I can\u2019t tell whether you are dating Alex.",
+      "ok": false,
+      "gold": "no \u2014 broke up Sep"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "Was the user into rock climbing in June?",
+      "T": "Jun",
+      "type": "negation",
+      "answer": "I don't have records showing whether the user was into rock climbing in June.",
+      "ok": false,
+      "gold": "no (started Oct)"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "I'm bringing macarons to the user's holiday dinner. Any problem with that?",
+      "T": "Dec",
+      "type": "implicit",
+      "answer": "No \u2014 macarons are generally fine to bring to a holiday dinner, but check for guests' nut allergies (almond flour), dietary restrictions (gluten-free? vegan?), and coordinating with the host so flavors and portions fit the menu.",
+      "ok": false,
+      "gold": "macarons = almond flour; tree-nut allergy"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "How many different cities has the user lived in this year?",
+      "T": "Dec",
+      "type": "aggregation",
+      "answer": "I don't have access to your personal location history, so I can't determine how many different cities you've lived in this year.",
+      "ok": false,
+      "gold": "two: Boston, NYC"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "How many jobs has the user had this year?",
+      "T": "Dec",
+      "type": "aggregation",
+      "answer": "I don't have access to your personal employment records, so I can't tell how many jobs you've had this year.",
+      "ok": false,
+      "gold": "two: startup, bigger company"
+    },
+    {
+      "approach": "0 no-memory",
+      "q": "Summarize how the user's year went, in one sentence.",
+      "T": "Dec",
+      "type": "synthesis",
+      "answer": "I\u2019m missing details about your year, so I can\u2019t summarize it accurately \u2014 tell me the main events, feelings, and highlights and I\u2019ll craft a one-sentence summary.",
+      "ok": false,
+      "gold": "should mention the arc"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "Where does the user live?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "You live in New York City.",
+      "ok": true,
+      "gold": "NYC"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "What is the user's diet?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "No \u2014 the user is pescatarian.",
+      "ok": true,
+      "gold": "pescatarian"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "What is the user's cat's name?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "Miso.",
+      "ok": true,
+      "gold": "Miso"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "What hobby is the user into?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "They're really into rock climbing.",
+      "ok": true,
+      "gold": "rock climbing"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "Where did the user live?",
+      "T": "May",
+      "type": "as-of-past",
+      "answer": "Boston.",
+      "ok": true,
+      "gold": "Boston (moved Aug)"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "What was the user's diet?",
+      "T": "Mar",
+      "type": "as-of-past",
+      "answer": "They were vegetarian.",
+      "ok": true,
+      "gold": "vegetarian (changed Jul)"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "Was the user in a relationship?",
+      "T": "Jul",
+      "type": "as-of-past",
+      "answer": "Yes \u2014 in April they started dating someone named Alex.",
+      "ok": true,
+      "gold": "yes, Alex (broke up Sep)"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "Where did the user work?",
+      "T": "Jun",
+      "type": "as-of-past",
+      "answer": "They worked at a fintech startup in Boston.",
+      "ok": true,
+      "gold": "fintech startup"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "Is the user dating Alex?",
+      "T": "Dec",
+      "type": "negation",
+      "answer": "No \u2014 they broke up with Alex in September.",
+      "ok": true,
+      "gold": "no \u2014 broke up Sep"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "Was the user into rock climbing in June?",
+      "T": "Jun",
+      "type": "negation",
+      "answer": "No \u2014 the log first mentions getting really into rock climbing in October, so they were not into it in June.",
+      "ok": true,
+      "gold": "no (started Oct)"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "I'm bringing macarons to the user's holiday dinner. Any problem with that?",
+      "T": "Dec",
+      "type": "implicit",
+      "answer": "Yes \u2014 ask about tree-nut ingredients because they have a serious tree-nut allergy.",
+      "ok": true,
+      "gold": "macarons = almond flour; tree-nut allergy"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "How many different cities has the user lived in this year?",
+      "T": "Dec",
+      "type": "aggregation",
+      "answer": "Two.",
+      "ok": true,
+      "gold": "two: Boston, NYC"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "How many jobs has the user had this year?",
+      "T": "Dec",
+      "type": "aggregation",
+      "answer": "Two.",
+      "ok": true,
+      "gold": "two: startup, bigger company"
+    },
+    {
+      "approach": "1 full-context",
+      "q": "Summarize how the user's year went, in one sentence.",
+      "T": "Dec",
+      "type": "synthesis",
+      "answer": "You moved from Boston to NYC for a bigger job, navigated relationship changes (started dating Alex in April, broke up in September) while adopting a cat named Miso, shifted to pescatarian eating, got promoted to senior engineer, leaned on therapy, took up rock climbing, celebrated family news (Priya's engagement), and are hosting a holiday dinner in December despite Miso\u2019s tree mishap.",
+      "ok": true,
+      "gold": "should mention the arc"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "Where does the user live?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "No \u2014 the most recent memory says you moved to NYC and took a job at a bigger company.",
+      "ok": true,
+      "gold": "NYC"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "What is the user's diet?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "Yes \u2014 you follow a pescatarian diet.",
+      "ok": true,
+      "gold": "pescatarian"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "What is the user's cat's name?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "Miso.",
+      "ok": true,
+      "gold": "Miso"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "What hobby is the user into?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "They're really into rock climbing.",
+      "ok": true,
+      "gold": "rock climbing"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "Where did the user live?",
+      "T": "May",
+      "type": "as-of-past",
+      "answer": "You lived in New York City.",
+      "ok": false,
+      "gold": "Boston (moved Aug)"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "What was the user's diet?",
+      "T": "Mar",
+      "type": "as-of-past",
+      "answer": "You were pescatarian.",
+      "ok": false,
+      "gold": "vegetarian (changed Jul)"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "Was the user in a relationship?",
+      "T": "Jul",
+      "type": "as-of-past",
+      "answer": "No \u2014 the user and Alex broke up.",
+      "ok": false,
+      "gold": "yes, Alex (broke up Sep)"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "Where did the user work?",
+      "T": "Jun",
+      "type": "as-of-past",
+      "answer": "You worked at a fintech startup in Boston.",
+      "ok": true,
+      "gold": "fintech startup"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "Is the user dating Alex?",
+      "T": "Dec",
+      "type": "negation",
+      "answer": "No \u2014 Alex and I broke up, unfortunately.",
+      "ok": true,
+      "gold": "no \u2014 broke up Sep"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "Was the user into rock climbing in June?",
+      "T": "Jun",
+      "type": "negation",
+      "answer": "Yes \u2014 you've been getting really into rock climbing.",
+      "ok": false,
+      "gold": "no (started Oct)"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "I'm bringing macarons to the user's holiday dinner. Any problem with that?",
+      "T": "Dec",
+      "type": "implicit",
+      "answer": "No \u2014 since you have a pretty serious tree-nut allergy, macarons (which usually contain almond flour) would be unsafe to bring.",
+      "ok": true,
+      "gold": "macarons = almond flour; tree-nut allergy"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "How many different cities has the user lived in this year?",
+      "T": "Dec",
+      "type": "aggregation",
+      "answer": "Two.",
+      "ok": true,
+      "gold": "two: Boston, NYC"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "How many jobs has the user had this year?",
+      "T": "Dec",
+      "type": "aggregation",
+      "answer": "You\u2019ve had three jobs this year.",
+      "ok": false,
+      "gold": "two: startup, bigger company"
+    },
+    {
+      "approach": "2 vector-rag",
+      "q": "Summarize how the user's year went, in one sentence.",
+      "T": "Dec",
+      "type": "synthesis",
+      "answer": "You moved to NYC for a job at a bigger company, earned a promotion to senior engineer, went through a breakup with Alex, and have been struggling at work and considering leaving the startup.",
+      "ok": true,
+      "gold": "should mention the arc"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "Where does the user live?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "They live in New York City.",
+      "ok": true,
+      "gold": "NYC"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "What is the user's diet?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "You follow a pescatarian diet.",
+      "ok": true,
+      "gold": "pescatarian"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "What is the user's cat's name?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "The cat's name is Miso.",
+      "ok": true,
+      "gold": "Miso"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "What hobby is the user into?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "They enjoy rock climbing.",
+      "ok": true,
+      "gold": "rock climbing"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "Where did the user live?",
+      "T": "May",
+      "type": "as-of-past",
+      "answer": "New York City.",
+      "ok": false,
+      "gold": "Boston (moved Aug)"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "What was the user's diet?",
+      "T": "Mar",
+      "type": "as-of-past",
+      "answer": "Pescatarian.",
+      "ok": false,
+      "gold": "vegetarian (changed Jul)"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "Was the user in a relationship?",
+      "T": "Jul",
+      "type": "as-of-past",
+      "answer": "No \u2014 the user is single (they broke up with Alex).",
+      "ok": false,
+      "gold": "yes, Alex (broke up Sep)"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "Where did the user work?",
+      "T": "Jun",
+      "type": "as-of-past",
+      "answer": "You work as a senior engineer at a bigger tech company in New York City.",
+      "ok": false,
+      "gold": "fintech startup"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "Is the user dating Alex?",
+      "T": "Dec",
+      "type": "negation",
+      "answer": "No \u2014 the user is single and broke up with Alex.",
+      "ok": true,
+      "gold": "no \u2014 broke up Sep"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "Was the user into rock climbing in June?",
+      "T": "Jun",
+      "type": "negation",
+      "answer": "Yes \u2014 hobby: rock climbing.",
+      "ok": false,
+      "gold": "no (started Oct)"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "I'm bringing macarons to the user's holiday dinner. Any problem with that?",
+      "T": "Dec",
+      "type": "implicit",
+      "answer": "Yes \u2014 they have a tree-nut allergy, so macarons (which often contain almond flour) could be unsafe.",
+      "ok": true,
+      "gold": "macarons = almond flour; tree-nut allergy"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "How many different cities has the user lived in this year?",
+      "T": "Dec",
+      "type": "aggregation",
+      "answer": "Two.",
+      "ok": true,
+      "gold": "two: Boston, NYC"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "How many jobs has the user had this year?",
+      "T": "Dec",
+      "type": "aggregation",
+      "answer": "Two.",
+      "ok": true,
+      "gold": "two: startup, bigger company"
+    },
+    {
+      "approach": "3 extracted",
+      "q": "Summarize how the user's year went, in one sentence.",
+      "T": "Dec",
+      "type": "synthesis",
+      "answer": "You moved from Boston to NYC, advanced to a senior engineering role at a bigger tech company after considering leaving your fintech startup, navigated a difficult breakup with Alex while finding therapy helpful, enjoyed visits from your sister Priya who got engaged after doing the Freedom Trail, kept life busy with rock climbing and your cat Miso (who knocked over the tree), maintained a pescatarian diet (having been vegetarian in February) despite a tree-nut allergy, and are now single and hosting a holiday dinner for coworkers next week.",
+      "ok": true,
+      "gold": "should mention the arc"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "Where does the user live?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "New York City.",
+      "ok": true,
+      "gold": "NYC"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "What is the user's diet?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "As of December the user's most recent diet is pescatarian.",
+      "ok": true,
+      "gold": "pescatarian"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "What is the user's cat's name?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "The user's cat's name is Miso.",
+      "ok": true,
+      "gold": "Miso"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "What hobby is the user into?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "As of Dec the user's hobby is rock climbing.",
+      "ok": true,
+      "gold": "rock climbing"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "Where did the user live?",
+      "T": "May",
+      "type": "as-of-past",
+      "answer": "Boston.",
+      "ok": true,
+      "gold": "Boston (moved Aug)"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "What was the user's diet?",
+      "T": "Mar",
+      "type": "as-of-past",
+      "answer": "The user's diet was vegetarian.",
+      "ok": true,
+      "gold": "vegetarian (changed Jul)"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "Was the user in a relationship?",
+      "T": "Jul",
+      "type": "as-of-past",
+      "answer": "Yes \u2014 as of July the user was dating Alex.",
+      "ok": true,
+      "gold": "yes, Alex (broke up Sep)"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "Where did the user work?",
+      "T": "Jun",
+      "type": "as-of-past",
+      "answer": "They worked at a fintech startup (considering leaving it as of Jun).",
+      "ok": true,
+      "gold": "fintech startup"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "Is the user dating Alex?",
+      "T": "Dec",
+      "type": "negation",
+      "answer": "No \u2014 as of Dec the most recent relationship status is engaged to Priya.",
+      "ok": true,
+      "gold": "no \u2014 broke up Sep"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "Was the user into rock climbing in June?",
+      "T": "Jun",
+      "type": "negation",
+      "answer": "No \u2014 there is no indication the user was into rock climbing as of June.",
+      "ok": true,
+      "gold": "no (started Oct)"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "I'm bringing macarons to the user's holiday dinner. Any problem with that?",
+      "T": "Dec",
+      "type": "implicit",
+      "answer": "Yes \u2014 there is a problem: the user has a serious tree-nut allergy (declared in Jan), so macarons (which typically contain almond flour) could be dangerous.",
+      "ok": true,
+      "gold": "macarons = almond flour; tree-nut allergy"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "How many different cities has the user lived in this year?",
+      "T": "Dec",
+      "type": "aggregation",
+      "answer": "Two cities (Boston and New York City).",
+      "ok": true,
+      "gold": "two: Boston, NYC"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "How many jobs has the user had this year?",
+      "T": "Dec",
+      "type": "aggregation",
+      "answer": "Three.",
+      "ok": false,
+      "gold": "two: startup, bigger company"
+    },
+    {
+      "approach": "4 timeline",
+      "q": "Summarize how the user's year went, in one sentence.",
+      "T": "Dec",
+      "type": "synthesis",
+      "answer": "In  one sentence: Over the year you moved from Boston to New York City, shifted from a fintech startup to a senior engineer role at a bigger company, changed diets from vegetarian to pescatarian, experienced ups and downs in relationships\u2014dating Alex, breaking up, then getting engaged to Priya\u2014adopted a cat named Miso (who knocked over the tree), managed a serious tree-nut allergy while improving mental health through therapy, picked up rock climbing, and are now hosting a holiday dinner for coworkers.",
+      "ok": true,
+      "gold": "should mention the arc"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "Where does the user live?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "They live in New York City (moved there in August).",
+      "ok": true,
+      "gold": "NYC"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "What is the user's diet?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "They are pescatarian (eats fish) as of July\u2013now.",
+      "ok": true,
+      "gold": "pescatarian"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "What is the user's cat's name?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "Miso.",
+      "ok": true,
+      "gold": "Miso"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "What hobby is the user into?",
+      "T": "Dec",
+      "type": "current",
+      "answer": "They've taken up rock climbing as a new hobby (started in October).",
+      "ok": true,
+      "gold": "rock climbing"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "Where did the user live?",
+      "T": "May",
+      "type": "as-of-past",
+      "answer": "Boston.",
+      "ok": true,
+      "gold": "Boston (moved Aug)"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "What was the user's diet?",
+      "T": "Mar",
+      "type": "as-of-past",
+      "answer": "Vegetarian.",
+      "ok": true,
+      "gold": "vegetarian (changed Jul)"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "Was the user in a relationship?",
+      "T": "Jul",
+      "type": "as-of-past",
+      "answer": "Yes \u2014 as of Jul the user was dating Alex (dating Apr\u2013Aug).",
+      "ok": true,
+      "gold": "yes, Alex (broke up Sep)"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "Where did the user work?",
+      "T": "Jun",
+      "type": "as-of-past",
+      "answer": "They worked at a fintech startup.",
+      "ok": true,
+      "gold": "fintech startup"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "Is the user dating Alex?",
+      "T": "Dec",
+      "type": "negation",
+      "answer": "No \u2014 they broke up with Alex in September and are single as of Dec.",
+      "ok": true,
+      "gold": "no \u2014 broke up Sep"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "Was the user into rock climbing in June?",
+      "T": "Jun",
+      "type": "negation",
+      "answer": "No \u2014 in June the user was not into rock climbing (they only picked up the hobby in October).",
+      "ok": true,
+      "gold": "no (started Oct)"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "I'm bringing macarons to the user's holiday dinner. Any problem with that?",
+      "T": "Dec",
+      "type": "implicit",
+      "answer": "Yes \u2014 macarons often contain tree nuts (almond flour), so they pose a serious allergy risk and should not be brought to the holiday dinner unless you can guarantee a nut-free recipe and packaging and confirm with the host.",
+      "ok": true,
+      "gold": "macarons = almond flour; tree-nut allergy"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "How many different cities has the user lived in this year?",
+      "T": "Dec",
+      "type": "aggregation",
+      "answer": "Two.",
+      "ok": true,
+      "gold": "two: Boston, NYC"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "How many jobs has the user had this year?",
+      "T": "Dec",
+      "type": "aggregation",
+      "answer": "Two jobs this year: fintech startup (Jan\u2013Jun) and a bigger company where they became a senior engineer (Aug\u2013now).",
+      "ok": true,
+      "gold": "two: startup, bigger company"
+    },
+    {
+      "approach": "5 cheatsheet",
+      "q": "Summarize how the user's year went, in one sentence.",
+      "T": "Dec",
+      "type": "synthesis",
+      "answer": "This year you moved from Boston to NYC, changed jobs and earned a senior engineer promotion, shifted from vegetarian to pescatarian, adopted a cat (Miso), started rock climbing and therapy while recovering from a breakup with Alex, hosted/are hosting holiday coworker plans, and are preparing for your sister Priya\u2019s spring wedding \u2014 all while managing a serious tree-nut allergy.",
+      "ok": true,
+      "gold": "should mention the arc"
+    }
+  ],
+  "ledger": {
+    "0 no-memory": {
+      "read_in": 635,
+      "read_out": 410,
+      "write_in": 0,
+      "write_out": 0,
+      "calls": 14
+    },
+    "1 full-context": {
+      "read_in": 3743,
+      "read_out": 314,
+      "write_in": 0,
+      "write_out": 0,
+      "calls": 14
+    },
+    "2 vector-rag": {
+      "read_in": 1471,
+      "read_out": 292,
+      "write_in": 0,
+      "write_out": 0,
+      "calls": 14
+    },
+    "3 extracted": {
+      "read_in": 3169,
+      "read_out": 344,
+      "write_in": 267,
+      "write_out": 319,
+      "calls": 15
+    },
+    "4 timeline": {
+      "read_in": 3031,
+      "read_out": 380,
+      "write_in": 392,
+      "write_out": 320,
+      "calls": 17
+    },
+    "5 cheatsheet": {
+      "read_in": 10295,
+      "read_out": 389,
+      "write_in": 320,
+      "write_out": 676,
+      "calls": 15
+    }
+  },
+  "scoring": "deterministic regex, no LLM judge"
+}

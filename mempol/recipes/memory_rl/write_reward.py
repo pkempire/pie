@@ -108,7 +108,9 @@ def _maybe_dump_trajectory(history: list, reward: float,
 
 # Cost coefficients. Mostly redundant now that we enforce a hard retention
 # budget — kept for ablation purposes (cost-only training as a comparison).
-DEFAULT_COST_PER_OP = 0.001
+# 0.001 swamped the judge-quantized per-op deltas (buckets {0,0.5,1} → deltas
+# ~±0.01 with a weak cold-start reader); smoke_write showed mean_reward ≈ -cost.
+DEFAULT_COST_PER_OP = 0.0001
 DEFAULT_COST_PER_LOOKUP = 0.0
 DEFAULT_COST_PER_ENTITY = 0.0
 
@@ -279,6 +281,14 @@ class WriteReward:
                 cf_reward = cf_result.trajectory_reward
             except Exception as e:
                 logger.warning("WriteReward: per-op counterfactual failed (%s)", e)
+        elif self.w_cf > 0:
+            logger.warning(
+                "WriteReward: per-op counterfactual SKIPPED — write_tool=%s ops_log=%s reader=%s; "
+                "the w_cf=%.2f term is dead this call",
+                self.write_tool is not None,
+                bool(getattr(self.write_tool, "ops_log", None)),
+                self.reader is not None, self.w_cf,
+            )
 
         # 3b. Trajectory-level answer-gain (legacy; only runs if w_gain>0).
         gain_result: GainResult | None = None

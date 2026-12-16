@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SHOW: the three tiers</title>
+<style>
+:root{--ink:#171a1f;--ink2:#565b64;--ink3:#878c96;--hair:#dcdfe4;--paper:#eef0ec;--card:#fcfcfb;
+--teal:#0d8a77;--rose:#bd3356;--amber:#a2680b;
+--mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden}
+body{background:var(--paper);font-family:var(--sans);color:var(--ink);
+display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased}
+.stage{width:1680px}
+.kicker{font-family:var(--mono);font-size:20px;letter-spacing:.16em;text-transform:uppercase;
+color:var(--ink2);border-bottom:2.5px solid var(--ink);padding-bottom:20px;margin-bottom:34px;
+display:flex;justify-content:space-between}
+h1{font-size:64px;font-weight:800;letter-spacing:-.02em;margin:0 0 44px;line-height:1}
+h1 em{font-style:normal;color:var(--ink3);font-weight:700}
+table{border-collapse:collapse;width:100%;background:var(--card);border:2.5px solid var(--ink)}
+th{font-family:var(--mono);font-size:21px;letter-spacing:.07em;text-transform:uppercase;
+text-align:left;padding:20px 26px;border-bottom:2px solid var(--ink);color:var(--ink2)}
+td{font-size:29px;padding:26px;border-bottom:1.5px solid var(--hair);vertical-align:middle;line-height:1.35}
+tr:last-child td{border-bottom:none}
+.tier{font-family:var(--mono);font-weight:700;font-size:31px;white-space:nowrap}
+.tier .dot{display:inline-block;width:20px;height:20px;border-radius:4px;margin-right:14px;vertical-align:-1px}
+.t-ctx .dot{background:var(--teal)} .t-ctx{color:var(--teal)}
+.t-cache .dot{background:transparent;border:4px solid var(--rose);border-radius:50%} .t-cache{color:var(--rose)}
+.t-w .dot{background:linear-gradient(135deg,var(--amber) 0 50%,transparent 50%);border:3px solid var(--amber)} .t-w{color:var(--amber)}
+.an{font-family:var(--mono);font-size:22px;color:var(--ink3)}
+.good{color:var(--teal);font-weight:600}.bad{color:var(--rose);font-weight:600}
+.footline{margin-top:34px;font-family:var(--mono);font-size:23px;color:var(--ink2);
+display:flex;justify-content:space-between}
+.footline b{color:var(--ink)}
+</style></head><body>
+<div class="stage">
+  <div class="kicker"><span>How AI Actually Learns</span><span>the whole video on one slide</span></div>
+  <h1>Three places a machine can keep what it learns<em>.</em></h1>
+  <table>
+    <tr><th style="width:290px"></th><th>written where</th><th>writing is</th><th>reading is</th><th>survives?</th><th style="width:270px">human analog</th></tr>
+    <tr>
+      <td class="tier t-ctx"><span class="dot"></span>CONTEXT</td>
+      <td>the prompt — plain text</td>
+      <td><span class="good">instant</span> — just paste</td>
+      <td><span class="bad">expensive</span> — re-read every call</td>
+      <td><span class="bad">no</span></td>
+      <td class="an">the sticky note</td>
+    </tr>
+    <tr>
+      <td class="tier t-cache"><span class="dot"></span>CACHE</td>
+      <td>the KV state — “having just read it”</td>
+      <td><span class="good">cheap</span> — one pass</td>
+      <td><span class="good">cheap</span> — already digested</td>
+      <td>if you keep it</td>
+      <td class="an">the studied notebook</td>
+    </tr>
+    <tr>
+      <td class="tier t-w"><span class="dot"></span>WEIGHTS</td>
+      <td>the parameters</td>
+      <td><span class="bad">very expensive</span> — training</td>
+      <td><span class="good">free</span> — zero extra tokens</td>
+      <td><span class="good">permanently</span></td>
+      <td class="an">muscle memory</td>
+    </tr>
+  </table>
+  <div class="footline">
+    <span>every memory system = <b>which tier</b> × <b>when you organize</b></span>
+    <span>write cost ⇄ read cost — an <b>economic</b> decision, per fact</span>
+  </div>
+</div>
+</body></html>

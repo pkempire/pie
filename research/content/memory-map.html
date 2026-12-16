@@ -128,7 +128,7 @@
 <div class="wrap">
   <div class="inner">
     <header class="masthead">
-      <div class="kicker"><span>Working Memory — Field Map №1</span><span class="r">verified 2026-07-04 · hover any approach</span></div>
+      <div class="kicker"><span>Working Memory — Field Map №1</span><span class="r">verified 2026-08-11 · hover any approach</span></div>
       <h1>The Shape of Memory</h1>
       <p class="dek">Give an AI a past and you must answer two questions the field keeps tangling together: <b>where</b> what it knows physically lives, and <b>when</b> it does the work of organizing it. Plot both and every method — from a vector database to a trained model — sorts into three tiers. The reason almost everyone piles into one of them is the same reason agents can't yet <b>learn</b> — and that reason is starting to fall away.</p>
       <p class="subnote">Each node is an <b style="color:var(--ink2)">approach</b> with its original source; products are examples. ★ = worth knowing by name. Badges: <b>◆ stores knowledge</b> vs <b>⚙ a process for handling it</b> — the row says where it lives; the badge says which kind of thing it is (the weights row holds both, and they are not the same).</p>
@@ -160,13 +160,13 @@
               </div>
               <div class="cell" data-cell="weights-write"></div>
               <div class="cell empty">open frontier</div>
-              <div class="cell empty">—</div>
+              <div class="cell" data-cell="weights-read"></div>
             </div>
 
             <div class="rrow cache">
               <div class="rowhead">
                 <div class="rt">cache</div>
-                <div class="rs">activation space</div>
+                <div class="rs">state space — KV in transformers, recurrent state in Mamba-class</div>
                 <div class="acc">◯ model internals<br>(self-host OSS)</div>
               </div>
               <div class="cell span" data-cell="cache-span"></div>
@@ -200,6 +200,10 @@
       <b>Why the map is lopsided — and why that's the opening.</b> The <span class="tk">token</span> tier is packed because it's the only one you can build on a closed API, so every funded company is there, differentiated mostly by how cleverly it compresses text. The <span class="ch">cache</span> and <span class="wt">weight</span> tiers were gated behind needing open weights — but that gate is falling fast: GLM-, Qwen- and Llama-class open models are now strong and cheap to self-host, and methods like <b>Cartridges</b> make corpus-specific memory practical (in-context quality at ~38× less memory). The two sparse tiers aren't dead ends. They're where memory stops being retrieval and starts becoming learning — and they just became reachable.
     </div>
 
+    <div class="reveal" style="margin-top:12px">
+      <b>Two honest edges of this map.</b> First, the tier boundaries are conventions, not physics: <b>TTT / Titans / Nested Learning</b> build systems that are <span class="ch">state</span> and <span class="wt">weights</span> at once — parameters trained by gradient descent *while reading* — and trained-KV methods like Cartridges are weights wearing a cache costume. The tiers are three operating points on an update-frequency spectrum. Second, the map is <i>model-centric</i>: knowledge graphs, databases, case banks, and other agents' contexts are all write-policies whose contents re-enter as <span class="tk">tokens</span> at read time — multi-agent memory is an organization of this map, not a new row. The one genuine outside channel is <b>executable skills</b>: code the interpreter runs without the knowledge ever re-entering the model.
+    </div>
+
     <div class="foot">
       <span>Working Memory · how models remember, reason about time, and learn</span>
       <span>original source on every node · <a href="https://github.com/pkempire/pie">github.com/pkempire/pie</a></span>
@@ -229,6 +233,16 @@
     why:"The origin of observe-then-consolidate. Compresses at write time into durable summaries rather than storing everything raw.",
     catch:"The reflection prompt is hand-tuned and never corrected by whether a note actually helped downstream.",
     seen:[{n:"Mastra OM",l:"mastra"},{n:"Honcho"}],url:"https://arxiv.org/abs/2304.03442",mech:"stores",repo:"https://github.com/joonspk-research/generative_agents",setup:"No framework: keep an append-only log, cron a nightly LLM pass that asks what few durable facts today produced, append them to a notes file, retrieve from the notes first."},
+   {cell:"tokens-write",code:"SLEEP",name:"Sleep-time consolidation",access:"teal",star:1,src:"Letta (sleep-time compute), 2025 · shipped as OpenAI “Dreaming”, June 2026",sub:"study the log while idle",
+    how:"A background process runs between sessions — while the account is idle — reading across raw history, rewriting and consolidating memories, and keeping them time-aware (future-tense facts get rewritten once they happen).",
+    why:"The 1995 complementary-learning-systems recipe, productized: log fast, consolidate slow, offline. In 2026 this became the frontier labs' converged answer — the first memory *feature* shipped to hundreds of millions.",
+    catch:"The consolidation procedure is authored, not learned — and consolidation without provenance upgrades hedges into confident facts (arXiv:2606.29279). Reported gains (e.g. Dreaming's 9%→75% time-sensitive accuracy) are press-reported, not independently verified.",
+    seen:[{n:"OpenAI Dreaming"},{n:"Letta sleeptime agents"},{n:"Honcho deriver"},{n:"Supermemory"}],url:"https://arxiv.org/abs/2504.13171",mech:"process",repo:"https://github.com/letta-ai/sleep-time-compute",setup:"An afternoon: cron a nightly pass over your agent's raw log — 'rewrite these memories: merge duplicates, date everything, flip future tense that has happened, flag contradictions' — and read the consolidated file first next session."},
+   {cell:"tokens-write",code:"SKILLS",name:"Skill libraries — code as memory",access:"teal",src:"Voyager (Wang et al.), 2023",sub:"knowledge as executable programs",
+    how:"When the agent solves something, it writes the solution as a reusable, tested program in a library; later tasks retrieve and *execute* skills instead of re-deriving them.",
+    why:"The odd substrate out: a stored skill acts on the world through the interpreter — the knowledge is exercised without re-entering the model. Verified accumulation for procedures, the way notes are for facts.",
+    catch:"Only works where success is checkable (the skill either runs or doesn't); library curation and deduplication are unsolved at scale.",
+    seen:[{n:"Voyager"},{n:"Claude Skills"},{n:"agent-authored MCP tools"}],url:"https://arxiv.org/abs/2305.16291",mech:"stores",repo:"https://github.com/MineDojo/Voyager",setup:"An afternoon: give your agent a skills/ directory and two rules — after a verified win, write the solution as a documented function; before solving anything, search skills/ first."},
    {cell:"tokens-write",code:"GRAPH",name:"Knowledge-graph memory",access:"teal",src:"GraphRAG (Microsoft), 2024 · temporal: Zep, 2025",sub:"entities + relationships",
     how:"Extract entities and the relationships between them into a graph — optionally time-stamped — then answer by traversing and summarizing the relevant part of the graph.",
     why:"Adds structure a flat store never had; temporal graphs also track when each fact was true, so 'what changed' becomes answerable.",
@@ -288,6 +302,11 @@
     why:"Weight tier: the clean bridge from context-dependent behavior to parametric skill — the counterpoint to keeping everything in tokens.",
     catch:"Needs open weights and a teacher; you pick what's stable enough to bake in.",
     seen:[{n:"on-policy distillation (Tinker)"},{n:"TRL (GKD)"}],url:"https://thinkingmachines.ai/blog/on-policy-distillation/",mech:"stores",repo:"https://github.com/huggingface/trl",setup:"Serious: needs a teacher plus an open-weight student. Tinker's cookbook ships on-policy distillation as a recipe; TRL's GKD trainer is the pure-OSS route."},
+   {cell:"weights-read",code:"TTT",name:"Test-time training",access:"amber",star:1,src:"Sun et al. (TTT), 2024 · Titans, 2025 · Nested Learning / Hope, NeurIPS 2025",sub:"the model trains itself as it reads",
+    how:"Make the model's memory a small network updated by gradient descent *during inference* — each chunk it reads is a training step, keyed to surprise (Titans), so the context is literally compressed into weights on the fly.",
+    why:"The cell that dissolves the map's own boundaries: it is cache-tier (inference-time state) and weight-tier (gradient-trained parameters) at once. Google's Nested Learning generalizes this into a *continuum* of components each updating at its own frequency — the argument that these tiers are three operating points on a spectrum.",
+    catch:"Research-grade: no official Titans/Hope code released (community reimplementations only), and a 2026 audit shows the trap — after a TTT update, loss on new facts improves while free-form recall of them stays at zero (arXiv:2607.00368). Metric-says-learned ≠ usable.",
+    seen:[{n:"TTT-E2E"},{n:"Titans / Hope (no official code)"},{n:"research only"}],url:"https://arxiv.org/abs/2501.00663",mech:"stores",repo:"https://github.com/test-time-training/ttt-lm-pytorch",setup:"GPU territory: the official ttt-lm-pytorch repo runs at research scale; lucidrains/titans-pytorch for the Titans variant. Nothing here is production-ready — that's the point of the empty cell it sits in."},
    {cell:"weights-write",code:"RL-MEM",name:"RL memory policies",access:"amber",src:"Memory-R1 (2025) · Mem-α (2025)",sub:"learn what to remember",
     how:"Train the model by trial-and-reward to decide what to store, update or delete (Memory-R1), or how to build the whole memory system (Mem-α), so that later answers come out right.",
     why:"Careful — this is the row's odd one out. The facts still live in tokens; what goes into the weights is the librarian: a learned policy for what to store, update, delete. Storing knowledge in weights and learning a process into weights are different things.",

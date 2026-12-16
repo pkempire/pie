@@ -1,0 +1,246 @@
+{
+  "train": [
+    {
+      "qid": "69fee5aa",
+      "qtype": "knowledge-update",
+      "q": "How many pre-1920 American coins do I have in my collection?",
+      "gold": "38",
+      "a": "You have 37 pre-1920 American coins in your collection.",
+      "ok": false,
+      "reason": "0/3 \u00b7 The model's answer (37) does not match the gold answer (38).",
+      "pack_head": "Combined memory pack \u2014 merged dated timeline organized by topic/entity. Each entry lists the session date(s) in brackets. Transitions are explicit (was -> became on date). Current state (most recent) is last in each topic. Exact names, numbers, and dates are preserved from the source notes. Aggregates (sums/totals) are not computed unless every contributing note gave numeric values; where an aggregate would be uncertain I mark it unknown and list source notes.\n\nPERSONAL / IDENTIFIERS\n- Age: turned 32 last month. [2023-05-27 06:00]\n- Sex: male. [2023/06/03]\n- Education: master\u2019s degree in data science from New York University. [2023/06/03]\n- Profession: computer science / data science professional. [2023/06/03]\n\nLIVING / HOME / INSURANCE\n- Buying a new home; chosen a homeowners insurance pr"
+    },
+    {
+      "qid": "ba61f0b9",
+      "qtype": "knowledge-update",
+      "q": "How many women are on the team led by my former manager Rachel?",
+      "gold": "6",
+      "a": "I don't know. The memory context does not include details about Rachel's team composition or how many women are on it.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold answer is a specific number (6). Model answered 'I don't know' claiming memory lacks that detail. That contradicts the gold answer, so the model answer is incorrect.",
+      "pack_head": "Merged memory pack \u2014 dated timeline organized by entity/topic.\n(Contains only facts, preferences, changes over time, and multi-session history you supplied. Dates shown as in source notes. No new numeric/date inferences added.)\n\nPersonal / Major life events\n- 2022-10-?? to 2023-01-03: Had a heated argument with best friend about the existence of God \"three months before 2023-01-03.\" [2023-01-03]\n  - Became motivated to explore spirituality after that argument; stated intention to start/regularly practice meditation on 2023-01-03. [2023-01-03]\n- A few weeks before 2023-01-03: Was in a car accident; it was not their fault and it \"shook\" them. [2023-01-03]\n\nSpirituality, religion, meditation (interests & activities)\n- 2023-01-03: Expressed interest in exploring spirituality, faith, and religi"
+    },
+    {
+      "qid": "6c49646a",
+      "qtype": "multi-session",
+      "q": "What is the total distance I covered in my four road trips?",
+      "gold": "3,000 miles",
+      "a": "The memory lists these road-trip mileages:\n- Three recent trips total: 1,800 miles (Durango, Breckenridge, Santa Fe)\n- Yellowstone 4-day trip: 1,200 miles\n\nTotal for those four trips = 1,800 + 1,200 = 3,000 miles.",
+      "ok": true,
+      "reason": "3/3 \u00b7 The model's calculation matches the gold answer: 1,800 + 1,200 = 3,000 miles, so the total is 3,000 miles.",
+      "pack_head": "Memory Pack \u2014 merged dated notes (organized by entity/topic as dated timeline; transitions noted; current state last). Exact names, numbers, and dates preserved.\n\n1) Social media use, screen-time limits, and routines\n- 2023/05/20: Was averaging 2 hours/day on social media before taking a 10-day break that began on 2023/05/20. On 2023/05/20 user took a 10-day break from social media.\n- 2023/05/20: Adopted limits: 30 minutes in the morning (explicit) and planned 30 minutes in the evening (~7:00\u20137:30 PM) to use Facebook more frequently for staying in touch with friends abroad; user wanted dedicated evening social media time for that purpose.\n- 2023/05/20: Revised daily routine accepted/referred to by user (was -> became on 2023/05/20): 30 min exercise; 30 min morning social media; focused the"
+    },
+    {
+      "qid": "4bc144e2",
+      "qtype": "multi-session",
+      "q": "How much did I spend on car wash and parking ticket?",
+      "gold": "$65",
+      "a": "Car wash: $15. Parking ticket: $50. Total: $65.",
+      "ok": true,
+      "reason": "3/3 \u00b7 The model's breakdown (car wash $15 + parking ticket $50) matches the gold total of $65.",
+      "pack_head": "Merged memory pack \u2014 dated timeline by topic (exact names/numbers/dates preserved). This pack is the sole context to answer questions about your facts, preferences, changes over time, and multi-session history.\n\nMEDIA, STREAMING & TV\n- 2023-05-20: Uses PropSci University materials / involved in reviewing PropSci University progress and goals.\n- 2023-05-20 01:41: Watches a lot of Netflix but wants to explore other platforms (Hulu, Amazon Prime) for TV shows.\n- 2023-05-20 01:41: Interested in TV shows The Expanse and The Marvelous Mrs. Maisel; asked about current seasons and whether to start from the beginning.\n- 2023-05-20 01:41 / later 2023-05-20: Asked about availability of classic movies on streaming platforms and specifically whether Amazon Prime has a good selection of 1980s and 1990s "
+    },
+    {
+      "qid": "e3fc4d6e",
+      "qtype": "single-session-assistant",
+      "q": "I wanted to follow up on our previous conversation about the fusion breakthrough at Lawrence Livermore National Laboratory. Can you remind me who is the President's Chief Advisor for Science and Technology mentioned in the article?",
+      "gold": "Dr. Arati Prabhakar",
+      "a": "I don't know \u2014 that topic (the fusion breakthrough at Lawrence Livermore and the President's Chief Advisor for Science and Technology mentioned) is not in the provided memory context.",
+      "ok": false,
+      "reason": "0/3 \u00b7 The gold answer is Dr. Arati Prabhakar, but the model replied that it didn't know; this contradicts the correct information.",
+      "pack_head": "Memory pack (merged dated notes). Organized by entity/topic as a dated timeline. Transitions are labeled \u201cwas -> became on [date]\u201d. Current state is last within each topic. Exact names/numbers/dates preserved. Aggregates only computed when every contributing note provided numeric values; where not possible, aggregate marked UNKNOWN and source notes listed.\n\n1) Purchases & Monthly Expenses \u2014 timeline (dates given are session dates)\n- 2023/05/20\n  - Bought a personalized coffee mug from Etsy for sister\u2019s birthday on \u201cthe 15th of last month\u201d; spent around $30. Categorized as \"Gift.\" (source: 2023/05/20 00:59; 01:11)\n  - Bought a laptop bag from Zappos around the same time (around the 15th of last month), online purchase, spent about $50. Categorized as \"Electronics/Accessories.\" (source: 2023"
+    },
+    {
+      "qid": "7e00a6cb",
+      "qtype": "single-session-assistant",
+      "q": "I'm planning my trip to Amsterdam again and I was wondering, what was the name of that hostel near the Red Light District that you recommended last time?",
+      "gold": "International Budget Hostel",
+      "a": "I don't know \u2014 the memory notes say you asked about budget-friendly hostels in Amsterdam on 2023-05-27, but they don't record the name of any specific hostel recommendation.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold answer names a specific hostel (International Budget Hostel), but the model answer says it doesn't know and that no specific recommendation was recorded \u2014 this contradicts the gold.",
+      "pack_head": "Memory pack \u2014 merged dated timeline of user's facts, preferences, events, plans, and multi-session history\n- Format: organized by entity/topic; entries are dated. Transitions (was -> became) preserved where present. Exact names, numbers, and dates kept. No numeric values or dates invented.\n\nGeneral rules applied: aggregated totals only computed when every contributing note explicitly provided numeric values (none required beyond quoted figures). Source dates shown in [YYYY-MM-DD] or session timestamps when provided.\n\n1) Personal identifiers, household & location\n- 2023-05-22: User does not share location; assistant noted lack of location. [2023-05-22]\n\nCurrent state (most recent): User prefers location privacy.\n\n2) Devices, wearables, health devices\n- 2023-05-26: Uses a Fitbit daily; Fitbi"
+    },
+    {
+      "qid": "a89d7624",
+      "qtype": "single-session-preference",
+      "q": "I'm planning a trip to Denver soon. Any suggestions on what to do there?",
+      "gold": "The user would prefer responses that take into account their previous experience in Denver, specifically their interest in live music and memorable encounter with Brandon Flowers. They might appreciate suggestions that revisit or build upon this experience, such as revisiting the same bar or exploring similar music venues in the area. The user may not prefer general tourist recommendations or activities unrelated to their interest in live music.",
+      "a": "Yes \u2014 based on what you've shared, here are tailored suggestions for Denver and nearby (concise and focused on your interests):\n\n- Red Rocks Amphitheatre\n  - Arrive early to grab dinner before a show (you planned to arrive earlier last time). The Ship Rock Grille is a good choice \u2014 ask for outdoor tables with a view when you book.\n  - Check nearby BBQ options if you want a pre-show meal: GQue BBQ, Dinosaur Bar-B-Que (Lakewood), Moe's Original BBQ (Wheat Ridge), Big B's Delicious BBQ (Arvada), Wayne's Smoke Shack (Morrison).\n\n- Concerts / Music scene\n  - You enjoyed The Killers at Red Rocks and met Brandon Flowers \u2014 consider checking upcoming shows at Red Rocks and other Denver venues; Denver\u2019s live music scene is worth exploring again.\n\n- Outdoor activities & sightseeing\n  - Hike around Red Rocks (trail loops) and nearby Morrison for quick outdoor time.\n  - Drive to lookouts around the foothills for scenic views \u2014 good if you like restaurants/outdoor seating with views.\n\n- Food & dining\n  - Seek restaurants with outdoor seating and views (you prefer these). Make reservations early for popular spots near concert venues.\n\n- Practical tips\n  - Arrive earlier to events to secure parking and dinner.\n  - If attending Red Rocks, bring layers \u2014 temperatures can change after sunset.\n\nIf you want, I can:\n- Look up upcoming concerts at Red Rocks during your trip dates,\n- Make a dinner plan (reservations + BBQ options) for a specific show,\n- Suggest a short hike itinerary near Denver based on the length/difficulty you prefer.",
+      "ok": true,
+      "reason": "3/3 \u00b7 The model answer tailors recommendations to the user's stated interest in live music and their memorable encounter with Brandon Flowers, focusing on revisiting Red Rocks and similar venues, avoiding generic tourist suggestions, and offering follow-up actions (check concerts, make dinner plans, suggest hikes). This matches the gold answer's key points.",
+      "pack_head": "Memory pack (merged dated timeline organized by topic). This is the single source of truth for your facts, preferences, changes over time, and multi-session history. Entries keep exact names, numbers, and dates as provided. Transitions are recorded as \"was -> became\" with dates where specified. Aggregates are not computed except where individual numeric values are explicitly given.\n\n1) Personal identity / role-play\n- 2023-05-29: Identifies as or role-plays as \"Zarina\".\n  - As Zarina: \"appreciate[s] beauty and serenity in [their] surroundings, especially when traveling.\"\n  - As Zarina: \"eat all types of cuisine\" and \"do not have any dietary limitations.\"\n  - As Zarina: preferred home-decor style = \"an eclectic fusion of spiritual, artistic, and natural elements.\"\n  - As Zarina: named obscur"
+    },
+    {
+      "qid": "0edc2aef",
+      "qtype": "single-session-preference",
+      "q": "Can you suggest a hotel for my upcoming trip to Miami?",
+      "gold": "The user would prefer suggestions of hotels in Miami that offer great views, possibly of the ocean or the city skyline, and have unique features such as a rooftop pool or a hot tub on the balcony. They may not prefer suggestions of basic or budget hotels without these features.",
+      "a": "I don't know \u2014 your memory doesn't mention any plans for a Miami trip or your preferences for hotels there. If you tell me travel dates, budget, neighborhood preferences (South Beach vs. Brickell vs. Wynwood), and what amenities matter (beach access, rooftop pool, parking, pet-friendly, etc.), I can suggest specific hotels.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold asks for hotel suggestions emphasizing great views and unique features; the model replied with a request for more info and refused to suggest hotels, so it did not provide the requested suggestions.",
+      "pack_head": "Merged memory pack \u2014 dated timeline organized by entity/topic. Each entry lists dated notes in chronological order (date format YYYY/MM/DD). Where a note records a transition (was -> became on date) that wording is kept. Current state for each topic is placed last. Exact names, numbers, and dates from source notes are preserved. No numeric/date values were invented.\n\n1) Cultural responsiveness / therapy (2023/05/20)\n- 2023/05/20: User asked about techniques for therapists to honor cultural backgrounds; provided/endorsed examples and tips (preference/interest in culturally responsive therapy).\n- 2023/05/20: User requested examples of evidence-based treatments adapted for cultural needs and engaged with multiple modalities (CBT/CBT-R, ACT, DBT, EMDR, Narrative Therapy).\n- 2023/05/20: User va"
+    },
+    {
+      "qid": "1e043500",
+      "qtype": "single-session-user",
+      "q": "What is the name of the playlist I created on Spotify?",
+      "gold": "Summer Vibes",
+      "a": "The playlist is called \"Summer Vibes.\"",
+      "ok": true,
+      "reason": "3/3 \u00b7 Model answer matches the gold answer exactly ('Summer Vibes').",
+      "pack_head": "Merged memory pack (organized by entity/topic as dated timelines; transitions noted as \"was -> became on DATE\"; current state shown last). Exact names, numbers, and dates preserved from source notes.\n\nPersonal identity & legal\n- 2023-05-20 07:28 \u2014 Legal name change: previously Emily (previously married to John Wilson) -> legal name Emily Rose Thompson on 2023-05-20 07:28. Entry implies divorce from John Wilson (same timestamp).\n- 2023-05-20 07:28\u201307:37 \u2014 Began/has proceeded with updating physical records after name change (passport, driver's license, Social Security card). Status: has proceeded with those updates (last recorded 2023-05-20 07:37).\n\nDigital presence & account updates\n- 2023-05-20 07:28 \u2014 Requested checklist for updating online presence after name change; actively updating di"
+    },
+    {
+      "qid": "36580ce8",
+      "qtype": "single-session-user",
+      "q": "What health issue did I initially think was just a cold?",
+      "gold": "bronchitis",
+      "a": "You thought it was just a cold but it was a bad case of bronchitis (noted 2023-05-30).",
+      "ok": true,
+      "reason": "3/3 \u00b7 The model's answer identifies bronchitis as the condition the user initially thought was a cold, matching the gold answer.",
+      "pack_head": "Memory pack \u2014 merged dated timeline, organized by entity/topic. Each item lists the original date(s); transitions are shown as \"was -> became on [date]\". Current state appears last for each topic. Exact names/numbers/dates are preserved from source notes; I did not invent numeric values or dates beyond simple interpretation of \"last month\" relative to a provided date.\n\n1) Subscriptions / Streaming / TV habits\n- 2023-05-20: Asked \"who is Robert Anton Wilson\" (recorded user query).  \n- 2023-05-20: Obtained a Netflix subscription \"last month\" relative to 2023-05-20 (i.e., acquired April 2023). User binge-watching a lot lately (2023-05-20). Current: Netflix subscription active (acquired April 2023) [2023-05-20].\n- 2023-05-20: Finished watching Stranger Things and Ozark on Netflix. Current: Str"
+    },
+    {
+      "qid": "gpt4_8c8961ae",
+      "qtype": "temporal-reasoning",
+      "q": "Which trip did I take first, the one to Europe with family or the solo trip to Thailand?",
+      "gold": "The solo trip to Thailand",
+      "a": "You took the solo trip to Thailand first (last year). The family trip to Europe with your parents and brother was \"just last month\" (relative to 2023/05/28), so it happened after the Thailand solo trip.",
+      "ok": true,
+      "reason": "3/3 \u00b7 Both answers state the solo trip to Thailand occurred first; the model also gives timing details that don't contradict the gold answer.",
+      "pack_head": "Merged memory pack \u2014 dated timeline by entity/topic\n(Contains only facts, preferences, events, transitions recorded in your sessions. Dates shown are the session dates when you stated the fact. Transitions are shown as \"was -> became on [date]\". Current state is last.)\n\n1) Self / Professional identity\n- 2023/05/28 16:44 \u2014 Described self as \"a skilled and experienced marketer.\" (current)\n\n2) Marketing / marketing-agency interests & constraints\n- 2023/05/28 16:44 \u2014 Category of interest: marketing agency. Main services: SEO, SNS marketing, keyword marketing. Audience: prospects considering various services of a marketing agency.\n- 2023/05/28 16:44 \u2014 Requested creative marketing topics and detailed script/visual guide formats with many constraints: narrative fiction style, first-person narrati"
+    },
+    {
+      "qid": "6e984302",
+      "qtype": "temporal-reasoning",
+      "q": "I mentioned an investment for a competition four weeks ago? What did I buy?",
+      "gold": "I got my own set of sculpting tools.",
+      "a": "You bought sculpting tools: a modeling tool set, wire cutter, and sculpting mat (purchased 2023/03/04).",
+      "ok": true,
+      "reason": "2/3 \u00b7 The model answer matches the gold answer: both state the user bought sculpting/sculpting tools. The model adds extra detail (specific items and date), but this does not contradict the gold.",
+      "pack_head": "Merged memory pack \u2014 dated timeline organized by topic/entity. Each entry lists dated notes in chronological order (earliest \u2192 latest). Transitions are preserved (was \u2192 became on date). Current state is last entry per topic. Exact names, numbers, and dates are kept as provided.\n\nCommercial Driver\u2019s License (CDL)\n- 2023/01/14: Plans to obtain a commercial driver's license; felt \"ready to tackle those requirements.\"\n- 2023/01/14: Asked for tips to study for the CDL knowledge test and planned to \"put them into practice\" while prepping for the knowledge test.\nCurrent state: Planning/preparing to take CDL knowledge test (study tips requested 2023/01/14).\n\nPersonal vehicle / truck repairs\n- ~late Dec 2022 / early Jan 2023 (noted 2023/01/15): Replaced a faulty oxygen sensor on their truck three w"
+    }
+  ],
+  "held": [
+    {
+      "qid": "41698283",
+      "qtype": "knowledge-update",
+      "q": "What type of camera lens did I purchase most recently?",
+      "gold": "a 70-200mm zoom lens",
+      "a": "Your most recent camera lens purchase in the memory is a 50mm prime lens \u2014 noted as \"new 50mm prime lens\" and \"has been working out great.\"",
+      "ok": false,
+      "reason": "0/3 \u00b7 The gold answer states the most recent purchase was a 70-200mm zoom lens, but the model answer says it was a 50mm prime lens; these conflict on lens type and focal length.",
+      "pack_head": "Memory pack \u2014 consolidated timeline organized by topic/entity. Each entry lists dated events/changes (was -> became on date where applicable). Use this as the single source of facts, preferences, changes over time, and multi-session history.\n\nGeneral note: dates are shown as YYYY/MM/DD and relative-date notes (e.g., \u201cabout three weeks before 2023/05/23\u201d) are recorded exactly as presented.\n\n1) Food, recipes, snacks, and jam/cheese experiments\n- 2023/02/18 \u2014 User wants new recipe ideas incorporating fresh berries.\n- 2023/02/18 \u2014 Two weeks before this date (Saturday morning) user had a conversation with a jam maker at the farmer\u2019s market; that conversation inspired trying new dishes and flavor combinations.\n- 2023/02/18 \u2014 Plans to experiment pairing different types of jam with cheeses and cra"
+    },
+    {
+      "qid": "db467c8c",
+      "qtype": "knowledge-update",
+      "q": "How long have my parents been staying with me in the US?",
+      "gold": "nine months",
+      "a": "They've been staying with you for nine months (recorded 2023/10/20).",
+      "ok": true,
+      "reason": "3/3 \u00b7 Both answers state the duration as nine months; the model adds a recorded date but does not contradict the gold answer.",
+      "pack_head": "Memory Pack \u2014 consolidated dated timeline by entity/topic\n(Each bullet is an atomic fact recorded with date; transitions noted as \u201cwas -> became (date)\u201d; current state is last.)\n\n1) Book project \u2014 \"The Mirror's Reflection\"\n- 2023/06/23: Working on a book titled \"The Mirror's Reflection.\" Summary: a mirror shows viewers an alternate future where a tragedy or loss never occurred.\n- 2023/06/23: Chapter outline and specifics:\n  - Chapter 1 \u2014 \"The Mirror's Arrival.\" Bullets: introduced in England many years earlier; boxed and shipped to the United States; appears in a New York museum and employees discuss its history.\n  - Chapter 2 \u2014 \"The Teenager.\" Summary: moved to a new location where a teenage boy sits for hours, drawn to the alternate future.\n  - Chapter 3 \u2014 \"The Married Woman.\" Summary: s"
+    },
+    {
+      "qid": "c2ac3c61",
+      "qtype": "multi-session",
+      "q": "How many online courses have I completed in total?",
+      "gold": 5,
+      "a": "You reported completing three Coursera courses and two edX courses \u2014 total = 5 online courses.",
+      "ok": true,
+      "reason": "3/3 \u00b7 Model's total matches the gold: 3 Coursera + 2 edX = 5 online courses.",
+      "pack_head": "MEMORY PACK \u2014 consolidated timeline by entity/topic (facts, preferences, changes). Dates shown as recorded; \u201cwas \u2192 became on\u201d used for transitions. Current state listed last in each topic.\n\nPETS (cats, dog, snake)\n- Lola (cat)\n  - Owns Lola. [2023/05/20 09:31]\n  - Purchases: Arm & Hammer Super Scoop Cat Litter bought at Petco (bought \u201clast Saturday\u201d relative to 2023/05/20 09:31). [2023/05/20 09:31]\n  - Flea & tick prevention: $25 for a 3\u2011month supply (purchase recorded). [2023/05/20 09:31]\n  - Cat food: 20\u2011lb bag from Petco for $35; Lola has been eating same brand/type for a while and is doing fine. [2023/05/20 09:31]\n  - Owns a pet grooming kit used for Lola; purchased last year for $80 and uses it regularly. [2023/05/20 09:31]\n  - Current state: Lola remains household cat; supplies and m"
+    },
+    {
+      "qid": "gpt4_2f91af09",
+      "qtype": "multi-session",
+      "q": "How many total pieces of writing have I completed since I started writing again three weeks ago, including short stories, poems, and pieces for the writing challenge?",
+      "gold": "23",
+      "a": "From the memory timeline:\n- Poems: 17 in the two weeks prior to 2023-05-21.\n- Additional writing between 2023-05-28\u201305-30: 5 short stories so far.\n- Weekly writing challenge piece on 2023-05-30: \"The Smell of Old Books\" (1 piece).\n\nTotal = 17 poems + 5 short stories + 1 writing-challenge piece = 23 pieces.",
+      "ok": true,
+      "reason": "3/3 \u00b7 The model's breakdown (17 poems + 5 short stories + 1 challenge piece) matches the gold total of 23 and correctly sums the items described.",
+      "pack_head": "Merged memory pack \u2014 organized by topic/entity as dated timelines (transitions noted; current state last). Exact names, numbers, and dates preserved where given.\n\nEducation / Study abroad\n- 2023-05-20: Wrote to assistant about studying abroad options at the University of Tokyo and stated being \"really excited about the possibility of studying at the University of Tokyo.\"\n- Current state: actively considering University of Tokyo study-abroad opportunity (no location change recorded).\n\nBaking & Lavender\n- 2023-05-20: Made a lemon lavender cake two weeks before this date (i.e., ~early May 2023) for a friend's birthday party.\n- 2023-05-20: Asked for and accepted a lavender shortbread cookie recipe; planned to try turbinado sugar as a substitute for granulated sugar.\n- 2023-05-20: Planned 1-inc"
+    },
+    {
+      "qid": "e48988bc",
+      "qtype": "single-session-assistant",
+      "q": "I was looking back at our previous conversation about environmentally responsible supply chain practices, and I was wondering if you could remind me of the company you mentioned that's doing a great job with sustainability?",
+      "gold": "Patagonia",
+      "a": "I don't know \u2014 there\u2019s no mention in your stored memories of a specific company doing a great job with sustainability or environmentally responsible supply\u2011chain practices.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold answer is 'Patagonia' but model replied it didn't know/no mention. That contradicts the gold.",
+      "pack_head": "Memory pack \u2014 merged, organized by topic/entity as dated timelines (was -> became on date). Exact names, numbers, and dates preserved. Current state for each topic is listed last.\n\n1) Music, audiobooks, streaming, vinyl, playlists\n- 2023/05/20: Started listening to audiobook \"The Hitchhiker's Guide to the Galaxy\" by Douglas Adams \u2014 \"really enjoying the humor and wit of the author.\"\n- 2023/05/20: Listens to audiobooks during daily commute.\n- 2023/05/20: Has a Spotify account; has been organizing playlists \u2014 had over 20 playlists with over 1,000 songs each (user-stated).\n- 2023/05/20: Interested in creating a Lo\u2011Fi hip\u2011hop playlist; asked for artist/YouTube channel recommendations.\n- 2023/05/20: Interested in vinyl revival and music history; asked for book/documentary recommendations.\n- 2023"
+    },
+    {
+      "qid": "5809eb10",
+      "qtype": "single-session-assistant",
+      "q": "I'm looking back at our previous conversation about the Bajimaya v Reward Homes Pty Ltd case. Can you remind me what year the construction of the house began?",
+      "gold": "2014.",
+      "a": "I don't know. The memory pack records that you asked about Bajimaya v Reward Homes Pty Ltd [2021] NSWCATAP 297 and asked for help organising/optimising content, but it doesn't include details like the year construction began.",
+      "ok": false,
+      "reason": "0/3 \u00b7 The gold answer specifies the year (2014). The model responded 'I don't know' claiming the memory lacks that detail, which contradicts the gold answer.",
+      "pack_head": "Memory pack for Christina \u2014 consolidated timeline by topic (entries include dates; transitions noted as was -> became on date). This pack is the single source for facts, preferences, changes over time, and multi-session history.\n\nPersonal / identity\n- Name: Christina. [2023/05/29]\n- Occupation / role: HR Executive. [2023/05/29]\n- Education: CCC graduate. [2023/05/29]\n- Family: mother / \"mom.\" [2023/05/29]\n- Lives in/near: Las Vegas (revealed when asking about local volleyball). [2023/05/23 17:18]\n\nTravel plans & packing behavior\n- Natural Park of Moncayo (Arag\u00f3n): plans to visit; intends to plan the trip for autumn and prefers autumn for visiting Moncayo. Asked about GR-90 hiking trail and liked that suggestion. Considering renting a rural cottage. [2023/05/20 01:42]\n- 5-day Japan trip (pl"
+    },
+    {
+      "qid": "afdc33df",
+      "qtype": "single-session-preference",
+      "q": "My kitchen's becoming a bit of a mess again. Any tips for keeping it clean?",
+      "gold": "The user would prefer responses that acknowledge and build upon their existing efforts to organize their kitchen, such as utilizing their new utensil holder to keep countertops clutter-free. They would also appreciate tips that address their concern for maintaining their granite surface, particularly around the sink area. Preferred responses would provide practical and actionable steps to maintain cleanliness, leveraging the user's current tools and setup. They might not prefer generic or vague suggestions that do not take into account their specific kitchen setup or concerns.",
+      "a": "From what I know about your kitchen and habits (you cook dinners like Alfredo, host family visits, bought a new utensil holder, have a slow cooker, granite counters with scratches, a slightly leaking faucet, and felt overwhelmed by shopping), here are concise, practical tips you can use right away to keep the kitchen clean and stay on top of maintenance:\n\nDaily habits\n- 10\u201315 minute nightly reset: put away dishes, wipe counters and stove, sweep the floor, clear crumbs from sink rim. Make it non-negotiable after dinner.\n- Clean as you cook: wash or soak pans and utensils while food simmers so fewer dishes pile up.\n- Use a dedicated landing zone: keep one clear counter area (near the sink) for dirty dishes to avoid spreading mess.\n- Empty the dishwasher or dish rack every morning so you always have space to load.\n\nDecluttering & organization\n- Use the utensil holder you bought: keep only daily tools there; store specialty gadgets in a drawer or bin.\n- Pare down visible items: keep countertops to a few frequently used things (coffee maker, knife block) and stash the rest.\n- One-in, one-out rule for gadgets/containers to avoid accumulation (especially with your online shopping habit).\n\nWeekly routines\n- Weekly deep wipe: cabinet faces, appliance exteriors, microwave interior, and faucet base (helps with leak-prone areas).\n- Trash & recycling check: take out trash before it overflows; rinse recyclables to prevent smells.\n- Floor care: mop or spot-clean weekly; sweep more often if you cook daily.\n\nTackling specific problems you\u2019ve mentioned\n- Granite scratches: use a granite cleaner and a gentle polishing compound for light scratches; for deeper damage, consider a professional reseal/repair.\n- Leaky faucet: keep a small repair kit (extra O-rings, plumber\u2019s tape); tighten connections or replace cartridge when you have 30\u201345 minutes. If leak persists, schedule replacement.\n- Garbage disposal care: run cold water after use, grind citrus peels and ice occasionally, and use baking soda + vinegar monthly to deodorize.\n\nSystems to reduce future mess\n- Prep station & trash bowl: while prepping, use a small bowl for peelings/scraps and empty it immediately into compost/trash.\n- Meal plan + batch cooking: make-ahead meals (you already use a slow cooker) to reduce daily cooking chaos.\n- Clear zones: designate zones for prep, cooking, and storage so items return to their place quickly.\n\nMotivation & habit tracking\n- Habit pairing: attach the 10\u201315 minute reset to another existing habit (e.g., after you finish watching one episode or after salsa practice) to make it stick.\n- Quick checklist: keep a simple printed checklist on the fridge (dishes, counters, sweep, trash) and tick off daily. Small wins keep you motivated.\n- Reward system: treat yourself (small, non-shopping reward) after a week of consistent resets to help curb the overwhelm you mentioned.\n\nIf you want, I can make a customized 7-day cleaning checklist based on your typical cooking nights (Alfredo/hosting vs light meals) and suggest a short toolkit list for quick faucet/granite touch-ups.",
+      "ok": true,
+      "reason": "3/3 \u00b7 The model answer acknowledges the user's existing efforts (utensil holder, slow cooker), granite counters and leaky faucet, and gives practical, actionable, non-generic tips tailored to those specifics (daily reset, using the utensil holder, granite care, faucet repair steps), matching the gold guidance.",
+      "pack_head": "Memory pack \u2014 consolidated, timeline-organized facts (sources dated). This will be the ONLY context used to answer questions about your facts, preferences, changes over time, and multi-session history. Entries are organized by entity/topic as dated timelines; transitions show \"was -> became on date\". Exact names/numbers/dates preserved.\n\n1) Movie taste & horror/thriller preferences\n- 2023-05-20: \"I love thriller movies!\" and \"I love being scared out of my mind!\" (explicit preference).\n- 2023-05-20: Reacted positively to Joker example: \"The Joker definitely gave me the creeps.\"\n- Seen films (explicit): The Dark Knight; The Silence of the Lambs; Se7en; No Country for Old Men; The Exorcist; The Conjuring; It (2017); The Babadook; The Ring (2002); Hereditary; Saw; Get Out; The Cabin in the Woo"
+    },
+    {
+      "qid": "75f70248",
+      "qtype": "single-session-preference",
+      "q": "I've been sneezing quite a bit lately. Do you think it might be my living room?",
+      "gold": "The user would prefer responses that consider the potential impact of their cat, Luna, and her shedding on their sneezing, as well as the recent deep clean of the living room and its possible effect on stirring up dust. They might not prefer responses that fail to take into account these specific details previously mentioned, such as generic suggestions or unrelated factors.",
+      "a": "I don't know \u2014 the memory context doesn't include information about your living room (e.g., pets in the room, recent cleaning, dust, plants, mold, or allergy history). Relevant factors that could make a living room trigger sneezing include dust/dust mites, pet dander, mold, pollen tracked in from outside, or recent cleaning products/air fresheners.\n\nIf you'd like, I can suggest a short checklist to help you check whether your living room might be the cause and steps to reduce triggers. Which would you prefer?",
+      "ok": false,
+      "reason": "0/3 \u00b7 The gold specifies the user prefers responses that consider details about their cat Luna and the recent deep clean stirring up dust. The model answer merely states lack of memory and gives generic factors, without mentioning Luna or the recent deep clean; it fails to incorporate those specific details.",
+      "pack_head": "Combined memory pack \u2014 organized by entity/topic as dated timelines (keeps transitions; current state last). Entries drawn from sessions dated 2023/05/20\u20132023/05/30. Exact names, numbers, and dates kept when given.\n\n1) Festivals, bags, and festival packing\n- 2023/05/20 02:42: Plans to attend another music festival soon.\n- 2023/05/20 02:42: Plan to bring brown Fj\u00e4llr\u00e4ven cross-body bag to the festival.\n- 2023/05/20 02:42: Brown Fj\u00e4llr\u00e4ven cross-body bag currently carries phone, wallet, and water bottle.\n- 2023/05/20 02:42: Lost old bag tag recently; used a temporary tag made from business card.\n- 2023/05/20 02:42: Intends to make own luggage/tag (considering fabric or washi-tape DIY).\n- 2023/05/20 02:42: Plans to use small pouches/bags inside cross-body bag and assign a home for each item f"
+    },
+    {
+      "qid": "ad7109d1",
+      "qtype": "single-session-user",
+      "q": "What speed is my new internet plan?",
+      "gold": "500 Mbps",
+      "a": "I don't know. The memory context doesn't include any information about a new internet plan or its speed.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold answer gives a specific speed (500 Mbps). Model said it doesn't know, which contradicts the gold answer.",
+      "pack_head": "Below is a single merged memory pack (organized by entity/topic as dated timelines). Each item keeps the original dates and transitions (was -> became on date). Current state is listed last for each topic. Exact names/numbers/dates are preserved where given.\n\nSocial media, entertainment, and online engagement\n- 2023-05-20: Debated Spider-Man: No Way Home (multiverse handling) on Twitter. Movie preference/view: values themes and emotional resonance; \"loved the scenes between Tom Holland's Spider-Man and the other Spider-Men\" and thought multiverse overshadowed some supporting-character development (MJ, Ned).\n- 2023-05-20: Plans to watch Loki and What If...? on Disney+; currently subscribed to Disney+ (status as of 2023-05-20).\n- 2023-05-20: Engaged on Facebook: commented on a friend's post "
+    },
+    {
+      "qid": "c14c00dd",
+      "qtype": "single-session-user",
+      "q": "What brand of shampoo do I currently use?",
+      "gold": "Trader Joe's",
+      "a": "I don't know \u2014 your memory context doesn't record what brand of shampoo you currently use.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold answer states the brand is 'Trader Joe's'. The model replied that it doesn't know the brand \u2014 which contradicts the gold answer.",
+      "pack_head": "Memory pack (organized by entity/topic as dated timelines; transitions noted; current state last). Exact names, numbers, and dates included where provided.\n\nInterests & high-level preferences\n- 2023/05/20: Interested in how AI can improve transportation systems; favors applications: traffic management, vehicle optimization, autonomous vehicles, public transit optimization, infrastructure optimization; expressed excitement about AI's impact on transportation.\n- Ongoing: Broad interests across technology (AI, web3), religion/culture, fitness/dance, creative writing, home construction content, sustainable agriculture, antiques/jewelry, photography, and gaming.\n- Formats & style preferences: often prefers structured Markdown outlines with explicit H1/H2/H3 tags and word-count allocations when "
+    },
+    {
+      "qid": "gpt4_1e4a8aeb",
+      "qtype": "temporal-reasoning",
+      "q": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+      "gold": "6 days. 7 days (including the last day) is also acceptable.",
+      "a": "You attended the gardening workshop on 2023/04/15 and planted the tomato saplings on 2023/04/21. That's 6 days between the two dates.",
+      "ok": true,
+      "reason": "3/3 \u00b7 The model computed the interval as 6 days between 2023-04-15 and 2023-04-21, matching the gold answer (7 days inclusive also noted).",
+      "pack_head": "Memory pack \u2014 consolidated timeline by entity/topic (facts, dated changes/transitions, current state last). Exact names, numbers, dates preserved where provided. Use this as the only context for future sessions.\n\nGardening / Plants\n- 2023/04/15 17:41 \u2014 Attended a neighborhood gardening workshop; learned companion planting and crop rotation.\n- 2023/04/15 17:41 \u2014 Growing herbs: basil, mint, parsley in garden.\n- 2023/04/15 17:41 \u2014 Uses compost as fertilizer (considering/using compost for herbs).\n- 2023/04/15 17:41 \u2014 Pest problems: aphids and whiteflies. Transition: was trying various natural methods -> became actively using neem oil and insecticidal soap by 2023/04/15 17:41.\n- 2023/04/15 17:41 \u2014 Experienced fungal disease issues on tomato plants and sought prevention advice.\n- 2023/04/21 \u2014 Pl"
+    },
+    {
+      "qid": "gpt4_d6585ce8",
+      "qtype": "temporal-reasoning",
+      "q": "What is the order of the concerts and musical events I attended in the past two months, starting from the earliest?",
+      "gold": "The order of the concerts I attended is: 1. Billie Eilish concert at the Wells Fargo Center in Philly, 2. Free outdoor concert series in the park, 3. Music festival in Brooklyn, 4. Jazz night at a local bar, 5. Queen + Adam Lambert concert at the Prudential Center in Newark, NJ.",
+      "a": "From earliest to most recent in the past two months (based on mentions):\n\n1. Music festival in Brooklyn \u2014 saw Glass Animals (2023-04-01)  \n2. Queen with Adam Lambert at Prudential Center, Newark, NJ \u2014 attended with parents (2023-04-15 02:29)  \n3. Billie Eilish concert at Wells Fargo Center, Philadelphia \u2014 attended with sister (2023-03-18)\n\nNote: The Billie Eilish concert entry is dated 2023-03-18, which is earlier than April entries; if you meant strictly the most recent two months relative to 2023-04-22, the chronological order from earliest to latest is: Billie Eilish (Mar 18) \u2192 Brooklyn festival/Glass Animals (Apr 01) \u2192 Queen + Adam Lambert (Apr 15).",
+      "ok": false,
+      "reason": "0/3 \u00b7 The model answer lists only three events (and misorders them), while the gold lists five specific events in a different sequence. The model also gives incorrect chronological ordering and omits the free outdoor concert series and the jazz night.",
+      "pack_head": "Memory pack \u2014 consolidated timeline(s) by topic/entity (entries show date of mention; transitions noted as \"was -> became on [date]\"; current state shown last). Exact names/numbers/dates preserved.\n\n1) Live music, concerts, festivals, music tastes, merchandise\n- 2023-03-18: Attended Billie Eilish concert at the Wells Fargo Center, Philadelphia, with their sister. Described experience as \"amazing\" and \"still on a high.\" Plans to frame the Billie Eilish concert ticket stub (stated same day). Intends to frame ticket stub together with a selfie taken with their sister in front of the Wells Fargo Center before the concert; intends to print that photo (considered Shutterfly or Snapfish for printing). Prefers acid-free materials and UV-filtering glass/acrylic; storage/environment tips noted (avoi"
+    }
+  ]
+}

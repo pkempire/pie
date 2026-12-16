@@ -21,6 +21,25 @@ from .interface import MemoryProvider, MemoryProviderConfig, SearchResult, Memor
 logger = logging.getLogger("pie.provider")
 
 
+def _session_timestamp(date: Any, index: int) -> float:
+    """Parse a session date (ISO or LoCoMo '1:56 pm on 8 May, 2023') to epoch seconds.
+
+    Falls back to index-spaced days so session ORDER survives unparseable dates —
+    the temporal machinery needs ordering more than absolute time.
+    """
+    from datetime import datetime
+    s = str(date).strip()
+    for fmt in ("%I:%M %p on %d %B, %Y", "%d %B, %Y", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s, fmt).timestamp()
+        except ValueError:
+            continue
+    try:
+        return datetime.fromisoformat(s).timestamp()
+    except ValueError:
+        return float(index * 86400)
+
+
 class PIEProvider(MemoryProvider):
     """
     PIE (Personal Intelligence Engine) memory provider.
@@ -101,6 +120,7 @@ class PIEProvider(MemoryProvider):
 
         for i, conv in enumerate(conversations):
             date = dates[i] if dates and i < len(dates) else f"2025-01-{i+1:02d}"
+            ts = _session_timestamp(date, i)
 
             # Format conversation text
             text = "\n".join([
@@ -138,7 +158,7 @@ class PIEProvider(MemoryProvider):
                             entity_id=existing.id,
                             new_state=state,
                             source_conversation_id=conv.id,
-                            timestamp=0,
+                            timestamp=ts,
                         )
                     else:
                         self.world_model.create_entity(
@@ -146,7 +166,7 @@ class PIEProvider(MemoryProvider):
                             type=entity.type,
                             state=state,
                             source_conversation_id=conv.id,
-                            timestamp=0,
+                            timestamp=ts,
                         )
 
             except Exception as e:

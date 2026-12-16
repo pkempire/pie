@@ -2,31 +2,31 @@
   "iters": [
     {
       "iter": 0,
+      "train_acc": 0.4166666666666667,
+      "held_acc": 0.6666666666666666
+    },
+    {
+      "iter": 1,
+      "train_acc": 0.16666666666666666,
+      "held_acc": 0.25
+    },
+    {
+      "iter": 2,
+      "train_acc": 0.16666666666666666,
+      "held_acc": 0.0
+    },
+    {
+      "iter": 3,
       "train_acc": 0.3333333333333333,
       "held_acc": 0.3333333333333333
     },
     {
-      "iter": 1,
-      "train_acc": 0.3333333333333333,
-      "held_acc": 0.5833333333333334
-    },
-    {
-      "iter": 2,
-      "train_acc": 0.3333333333333333,
-      "held_acc": 0.4166666666666667
-    },
-    {
-      "iter": 3,
-      "train_acc": 0.5,
-      "held_acc": 0.5833333333333334
-    },
-    {
       "iter": 4,
-      "train_acc": 0.5,
-      "held_acc": 0.5833333333333334
+      "train_acc": 0.08333333333333333,
+      "held_acc": 0.25
     }
   ],
-  "best_iter_by_train": 3,
+  "best_iter_by_train": 0,
   "budget_tokens": 4000,
   "note": "held-out reported, never optimized; single seed"
 }

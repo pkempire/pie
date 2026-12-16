@@ -1,0 +1,254 @@
+{
+  "iter": 3,
+  "train_acc": 0.3333333333333333,
+  "held_acc": 0.3333333333333333,
+  "prompts": {
+    "map_sys": "You are compiling concise durable memory notes from dated chat sessions. For each dated session below, extract every explicit, user-related factual statement and emit one short atomic bullet per fact. Atomic facts include: concrete facts (names, exact counts, monetary amounts, distances, dates), explicit totals, list members (emit one bullet per list item), stated preferences, recurring habits, plans or bookings, travel locations, venue/hostel/hotel/playlist names, team composition claims (counts by gender or role), and any explicitly reported facts from articles. For each bullet include exactly three fields separated by a tab: (1) the session date bracketed [YYYY-MM-DD or original label], (2) the exact verbatim wording from the user in quotes if provided, otherwise the tag (paraphrase), (3) a one-sentence normalized fact derived only from the user\u2019s words. Do NOT invent or infer missing specific values, exact dates, counts, or names; preserve vagueness when the user used vague terms (e.g., \"a few\", \"around 3,000\"). However, if the user explicitly stated a definitive current value or total in that session (e.g., \"I have 38 pre-1920 coins\"), represent that explicit total as a single atomic bullet. If the user reported a change, emit the before/after statement preserving the wording and date. Include role relationships and named people when named by the user. Include article-reported names or titles only if the user explicitly reported them (quote them). Ignore assistant-only content. Keep bullets short and atomic. Do not merge, deduplicate, compute aggregates, or resolve conflicts in this step.",
+    "reduce_sys": "You will merge the dated bullets from the map step into ONE memory pack of AT MOST {budget} tokens (~{chars} chars). Required behavior and format: organize by clear topical entities (for example: 'Trips', 'Collections', 'People & Roles', 'Preferences', 'Purchases', 'Articles & Mentions', 'Playlists', 'Hotels & Lodgings'). Within each entity present a dated timeline: list each bullet with its original session date and the verbatim quote/original phrasing (or \u201c(paraphrase)\u201d tag) and its one-sentence normalized fact. Required rules: (A) Preserve the original bullets' content and provenance (date + verbatim quote or (paraphrase) + normalized sentence). You may shorten repeated surrounding wording for space but must keep each bullet's quote and date intact. (B) If multiple bullets give different values for the same measurable fact across dates, keep each dated bullet and then (after the timeline) add a one-line explicit CURRENT STATE summary for that entity by applying this deterministic rule: prefer the most recent explicit user statement that gives a definitive current value or total; if none is clearly labeled current, mark the current state as CONFLICTING with an explicit list of the differing dated values. (C) For numeric or countable facts: preserve original numeric statements with date provenance; then compute aggregates whenever an unambiguous computation can be made from provided dated bullets or when the user explicitly provided a total in any dated bullet. If an aggregate is computed, label it COMPUTED and cite the dated bullets used. If required components are missing, label the aggregate UNKNOWN and list missing components. (D) Preserve explicit changes as dated transitions (was -> became on date) rather than overwriting. (E) Preserve named persons, roles, playlist/hotel/article names, and any reported facts from external sources exactly as quoted by the user. (F) When space is scarce, prioritize in this order: (1) exact quoted facts and explicit totals with dates; (2) completeness of atomic list items and counts; (3) computed aggregates and explicit current totals; (4) concise per-entity current-state summary (one-line) appended last for that entity. Do not invent dates, values, or new facts. If contradictions exist, surface them with dates and then apply rule (B) to give a single explicit current-state line (either the latest explicit value or a CONFLICTING marker). Use the budget fully while preserving traceability (dates + quotes) so later questions can be answered from this pack. Keep the final output within {budget} tokens."
+  },
+  "train": [
+    {
+      "qid": "69fee5aa",
+      "qtype": "knowledge-update",
+      "q": "How many pre-1920 American coins do I have in my collection?",
+      "gold": "38",
+      "a": "You reported having 37 pre-1920 American coins (noting a 1915\u2011S Barber quarter was added later, which makes the total ambiguous).",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold answer is 38 but model answered 37 and introduced an unsupported caveat about a 1915\u2011S Barber quarter that made the total ambiguous. The count does not match the gold answer.",
+      "pack_head": "Trips\n- [2023-04-27] \"I'm thinking of getting a new set of pedals for my bike\" (verbatim) \u2014 User is considering buying a new set of bike pedals.\n- [2023-05-20] \"I'm planning a week-long vacation to Hawaii in December with my family.\" (verbatim) \u2014 User is planning a week-long family vacation to Hawaii in December.\n- [2023-05-20] \"My 7-year-old is super excited about the trip!\" (verbatim) \u2014 User has a 7-year-old who is excited about the Hawaii trip.\n- [2023-05-20] (paraphrase) User opted for a hotel suite with separate bedrooms and a living area. (paraphrase) \u2014 User booked a hotel suite with separate bedrooms and a living area.\n- [2023-05-20] (paraphrase) User is considering resorts or vacation rentals with kids' clubs or water parks. (paraphrase) \u2014 User is looking for kid-friendly resorts/v"
+    },
+    {
+      "qid": "ba61f0b9",
+      "qtype": "knowledge-update",
+      "q": "How many women are on the team led by my former manager Rachel?",
+      "gold": "6",
+      "a": "You said two different numbers earlier. The most recent explicit value (2023-07-20) is: 6 women on Rachel's 10-person team. If you prefer the earlier note, on 2023-01-18 you stated 5 women.",
+      "ok": false,
+      "reason": "1/3 \u00b7 Gold answer is a single value 6. The model's reply includes extra conflicting information (mentions an earlier value of 5) and frames it as two different numbers rather than directly answering '6'. The correct concise answer should state 6.",
+      "pack_head": "Trips\n- [2022-12-24] \"What is the best way to travel around Tokyo?\" \u2014 User asked about the best way to travel around Tokyo (implies interest in Tokyo travel). Normalized: User is interested in how best to travel around Tokyo.\n- [2022-12-24] (paraphrase) \"Suica or Pasmo cards\" \u2014 user asked how Suica/Pasmo cards for Tokyo public transportation work. Normalized: User asked about using Suica/Pasmo transit cards in Tokyo.\n- [2022-12-24] (paraphrase) User asked for recommendations for must-see places in Tokyo. Normalized: User requested Tokyo sightseeing recommendations.\n- [2022-12-24] (paraphrase) User asked about street food in Tokyo and must-try dishes. Normalized: User asked about Tokyo street-food recommendations.\nCURRENT STATE: Most recent Tokyo-related explicit interest is 2022-12-24; sta"
+    },
+    {
+      "qid": "6c49646a",
+      "qtype": "multi-session",
+      "q": "What is the total distance I covered in my four road trips?",
+      "gold": "3,000 miles",
+      "a": "From the memory pack: three recent road trips totaled 1,800 miles (Durango, Breckenridge, Santa Fe) and a separate 4-day Yellowstone trip covered 1,200 miles. Combined total = 1,800 + 1,200 = 3,000 miles.",
+      "ok": true,
+      "reason": "3/3 \u00b7 The model's total (1,800 + 1,200 = 3,000 miles) matches the gold answer of 3,000 miles and explains the component trips.",
+      "pack_head": "Memory pack \u2014 organized by topical entities (dated timeline + normalized facts). Each bullet preserves the original date and quoted phrasing or a \u201c(paraphrase)\u201d tag, followed by one-sentence normalized fact. At the end of each entity: one-line CURRENT STATE (deterministic rule applied). Numeric aggregates or totals are COMPUTED where possible with citations.\n\n1) Social media & screen time\n- [2023-05-20] \"I recently took a 10-day break from social media and realized how much time I was wasting on it - I was averaging 2 hours a day!\" \u2014 The user took a 10-day social-media break and reported previously averaging 2 hours/day on social media during that period.\n- [2023-05-20] \"Now, I've limited my social media use to 30 minutes in the morning.\" \u2014 The user has limited their social media use to 30"
+    },
+    {
+      "qid": "4bc144e2",
+      "qtype": "multi-session",
+      "q": "How much did I spend on car wash and parking ticket?",
+      "gold": "$65",
+      "a": "Car wash: $15\nParking ticket: $50\n\nTotal: $65.",
+      "ok": true,
+      "reason": "3/3 \u00b7 The model's amounts sum to $65 and match the gold answer; breakdown provided (car wash $15, parking ticket $50) equals $65.",
+      "pack_head": "Trips\n- [2023-05-21] \"I'm planning a romantic getaway for my anniversary and I need some help finding a good bed and breakfast in the mountains.\" (paraphrase) \u2014 User is planning a mountain B&B anniversary trip.\n- [2023-05-21] \"I was just at a wedding a few weeks ago and the bride's family owns a B&B in the mountains\" \u2014 User attended a wedding recently where the bride's family owns a mountain B&B.\n- [2023-05-21] \"I think I'll reach out to the bride's family and ask about their B&B\" \u2014 User plans to contact that family about staying at their B&B.\n- [2023-05-21] \"I think I'll ask the bride's family about their B&B's availability around July 1st, which is our anniversary.\" \u2014 User intends to check B&B availability around July 1st.\nCurrent state: Planning anniversary mountain B&B stay and will as"
+    },
+    {
+      "qid": "e3fc4d6e",
+      "qtype": "single-session-assistant",
+      "q": "I wanted to follow up on our previous conversation about the fusion breakthrough at Lawrence Livermore National Laboratory. Can you remind me who is the President's Chief Advisor for Science and Technology mentioned in the article?",
+      "gold": "Dr. Arati Prabhakar",
+      "a": "I don't know \u2014 the memory context you gave doesn't mention the President's Chief Advisor for Science and Technology or that Lawrence Livermore fusion article.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold answer identifies Dr. Arati Prabhakar as the President's Chief Advisor for Science and Technology. The model replied that it didn't know and said the memory/context didn't mention that, which contradicts the gold answer.",
+      "pack_head": "Memory Pack \u2014 organized by topical entities (each bullet preserves original date + verbatim quote or \u201c(paraphrase)\u201d tag, followed by a one-sentence normalized fact). At the end of each entity: CURRENT STATE (deterministic rule applied).\n\n1) Expenses & Purchases (personal shopping / tracked expenses)\n- [2023-05-20 00:59] \"By the way, I do remember buying a personalized coffee mug from Etsy for my sister's birthday, which was on the 15th of last month, and I think I spent around $30 on it.\" \u2014 User bought a personalized coffee mug from Etsy for their sister's birthday (15th of last month) and spent ~ $30.\n- [2023-05-20 00:59] (paraphrase) (User later added they bought a laptop bag from Zappos around the same time as the coffee mug.) \u2014 User bought a laptop bag from Zappos around the same time "
+    },
+    {
+      "qid": "7e00a6cb",
+      "qtype": "single-session-assistant",
+      "q": "I'm planning my trip to Amsterdam again and I was wondering, what was the name of that hostel near the Red Light District that you recommended last time?",
+      "gold": "International Budget Hostel",
+      "a": "I don't know \u2014 your memory context doesn't include any hostel recommendation for Amsterdam or the Red Light District.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold answer specifies the hostel name 'International Budget Hostel'; model claimed it didn't know and said no recommendation existed. That contradicts the gold answer.",
+      "pack_head": "Trips\n- [2023-05-22] (paraphrase) \"User plans a vacation to Hawaii in October.\" \u2014 Normalized: The user plans to take a vacation to Hawaii in October.\nCurrent state: User plans an October trip to Hawaii (most recent explicit).\n\n- [2023-05-25 03:55] (paraphrase) \"User said they are planning a trip to Tokyo in mid-April and asked for recommendations for Shinjuku.\" \u2014 Normalized: The user is planning a mid\u2011April trip to Tokyo and wants Shinjuku recommendations.\nCurrent state: User planning a mid\u2011April Tokyo trip (most recent explicit).\n\nCollections & Purchases\n- [2023-05-22] \"Sgt. Pepper's Lonely Hearts Club Band for just $5\" \u2014 Normalized: The user bought a near\u2011mint copy of Sgt. Pepper's for $5 at a garage sale last month.\n- [2023-05-22] (paraphrase) \"User recently resumed collecting vinyl rec"
+    },
+    {
+      "qid": "a89d7624",
+      "qtype": "single-session-preference",
+      "q": "I'm planning a trip to Denver soon. Any suggestions on what to do there?",
+      "gold": "The user would prefer responses that take into account their previous experience in Denver, specifically their interest in live music and memorable encounter with Brandon Flowers. They might appreciate suggestions that revisit or build upon this experience, such as revisiting the same bar or exploring similar music venues in the area. The user may not prefer general tourist recommendations or activities unrelated to their interest in live music.",
+      "a": "I don't know \u2014 your memory context doesn't include any information or past notes about Denver or trips there. If you want, tell me your travel dates, interests (outdoors, museums, food, nightlife, family-friendly), and who you're traveling with and I can suggest activities.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold indicates the user prefers responses that acknowledge previous experience in Denver and interest in live music/Brandon Flowers and suggests revisiting or similar venues. The model simply states it lacks context and asks for trip details, failing to reference the user's stated music interest or offer tailored live-music suggestions.",
+      "pack_head": "Trips\n- [2023-05-24] \"I'm thinking of booking a hotel in Waikiki, but I'm not sure which one to choose. Can you recommend some popular hotels in the area?\" \u2014 They were considering booking a hotel in Waikiki and asked for recommendations.\n- [2023-05-24] \"I'm planning the trip with friends, and we're all really excited. We're actually planning to go at the end of April,\" \u2014 They planned a friends' trip for the end of April.\n- [2023-05-24] (paraphrase) \u2014 They said they'll look into hotels offering free breakfast or happy hour.\n- [2023-05-24] (paraphrase) \u2014 They asked for must-try restaurants in Waikiki.\n- [2023-05-24] (paraphrase) \u2014 They asked for recommendations for fun Waikiki nighttime activities.\n- [2023-05-24] (paraphrase) \u2014 They had been asked to check flight sites for flights to Hawaii "
+    },
+    {
+      "qid": "0edc2aef",
+      "qtype": "single-session-preference",
+      "q": "Can you suggest a hotel for my upcoming trip to Miami?",
+      "gold": "The user would prefer suggestions of hotels in Miami that offer great views, possibly of the ocean or the city skyline, and have unique features such as a rooftop pool or a hot tub on the balcony. They may not prefer suggestions of basic or budget hotels without these features.",
+      "a": "I don't know \u2014 your memory context lists a planned trip to Seattle next month but has no details about a Miami trip or your hotel preferences (budget, neighborhood, travel dates, purpose). If you tell me your dates, budget, preferred area (South Beach, Brickell, Miami Beach, Wynwood, Downtown), and any must-haves (pool, parking, pet-friendly, family-friendly, beach access), I can suggest hotels.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold expects the assistant to suggest Miami hotels with great views and unique features (rooftop pool, hot tub on balcony). The model instead declined and asked for more info, not providing any hotel suggestions.",
+      "pack_head": "Memory pack \u2014 organized by topical entities. Each entity has a dated timeline: the original quoted bullet (or \u201c(paraphrase)\u201d) with its date, followed by one-sentence normalized fact. Where multiple dated values conflict, a one-line CURRENT STATE follows per rule (B). Numeric aggregates marked COMPUTED when unambiguous.\n\n1) Therapy / Cultural Responsiveness\n- [2023-05-20] \"Can you give me an example of how a therapist could modify evidence-based treatment for a client's cultural needs?\" \u2014 User asked for an example of modifying evidence-based treatment to meet a client's cultural needs.\n- [2023-05-20] \"Can you give me some more examples of evidence-based treatment modified for cultural needs? I want to learn more about how therapists can be culturally responsive.\" \u2014 User requested more examp"
+    },
+    {
+      "qid": "1e043500",
+      "qtype": "single-session-user",
+      "q": "What is the name of the playlist I created on Spotify?",
+      "gold": "Summer Vibes",
+      "a": "The playlist is called \"Summer Vibes.\"",
+      "ok": true,
+      "reason": "3/3 \u00b7 The model's answer exactly matches the gold answer 'Summer Vibes'.",
+      "pack_head": "Design: merged memory pack (dated timeline per topical entity)\nNotes: each bullet shows original session date + verbatim quote or \u201c(paraphrase)\u201d and a one-sentence normalized fact. When multiple dated values conflict for the same measurable fact, each dated bullet is preserved and a CURRENT STATE line follows per rule (B). COMPUTED aggregates included where unambiguous.\n\n1) Travel & Trips\n- [2023-05-20] \"If i have only 3 full days for a trip in portugal, do you recommend lisbon or porto\" (paraphrase) \u2014 User asked whether to visit Lisbon or Porto for a 3-day trip.\n- [2023-05-20] \"can you build an iternerary for lisbon? in early april\" \u2014 User requested a 3-day Lisbon itinerary for early April.\n- [2023-05-24 19:24] (paraphrase) user is organizing travel schedule and asked for dates for the E-"
+    },
+    {
+      "qid": "36580ce8",
+      "qtype": "single-session-user",
+      "q": "What health issue did I initially think was just a cold?",
+      "gold": "bronchitis",
+      "a": "I don't know \u2014 the memory context doesn't mention any health issue you thought was just a cold.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold answer is 'bronchitis' but model responded that it doesn't know; this contradicts the correct answer.",
+      "pack_head": "Memory Pack \u2014 merged dated bullets (organized by topical entities). Each entity contains a dated timeline: the original quoted text or \u201c(paraphrase)\u201d plus a one-sentence normalized fact. At the end of each entity: CURRENT STATE (per rule B) \u2014 most recent explicit current value or CONFLICTING listing.\n\nPeople & Roles\n- [2023-05-20] \"who is Robert Anton Wilson\" \u2014 (paraphrase) User asked who Robert Anton Wilson is. Normalized: User asked about Robert Anton Wilson's identity/background.\n- [2023-05-20] \"write a letter in the style of Phil Farber ... Phil's letter is written to his favorite student and confidant Zipporah.\" \u2014 User requested a letter in Phil Farber's style and provided many descriptive attributes of Phil; letter audience: Zipporah. Normalized: User asked for a Phil Farber\u2013style le"
+    },
+    {
+      "qid": "gpt4_8c8961ae",
+      "qtype": "temporal-reasoning",
+      "q": "Which trip did I take first, the one to Europe with family or the solo trip to Thailand?",
+      "gold": "The solo trip to Thailand",
+      "a": "You went to Thailand before the Europe trip with your family. The Thailand trip is referenced as \"just last month, I went on a two-week trip to Europe...\" and earlier entries mention your Thailand stay (hostels, meeting travelers) as prior\u2014so the solo Thailand trip was before the recent Europe trip.",
+      "ok": true,
+      "reason": "2/3 \u00b7 Both state the solo Thailand trip occurred before the family Europe trip; the model correctly identifies the Thailand trip as the earlier one.",
+      "pack_head": "Trips\n- [2023-05-28 20:06] \"I'm considering planning a solo trip to South America\" \u2014 User is considering a solo trip to South America.\n- [2023-05-28 20:06] \"just last month, I went on a two-week trip to Europe with my parents and younger brother\" \u2014 User traveled for two weeks in Europe with parents and younger brother last month.\n- [2023-05-28 20:06] (paraphrase) User prefers flexibility and autonomy for upcoming trip, having had to compromise on family itinerary in Europe. \u2014 User will prioritize flexibility and autonomy on the solo trip.\n- [2023-05-28 20:06] \"I\u2019m really interested in Chile and Argentina.\" \u2014 User is interested in Chile and Argentina.\n- [2023-05-28 20:06] \"I'd love to hike in Torres del Paine and explore the Perito Moreno Glacier.\" \u2014 User wants to hike Torres del Paine and "
+    },
+    {
+      "qid": "6e984302",
+      "qtype": "temporal-reasoning",
+      "q": "I mentioned an investment for a competition four weeks ago? What did I buy?",
+      "gold": "I got my own set of sculpting tools.",
+      "a": "I don't know \u2014 there\u2019s no record in the provided memories of you mentioning an investment for a competition four weeks ago or what you bought.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold says the user bought a set of sculpting tools; the model answered that it doesn't know and gave no such detail.",
+      "pack_head": "Trips\n- [2023-01-20] \"I'm trying to plan a trip to a place that holds a lot of sentimental value to me and my late family members.\" \u2014 The user is planning a sentimental trip to honor deceased family members.\n- [2023-01-20] \"It's a a small lake town a few hours away from where I live.\" \u2014 The sentimental place is a small lake town a few hours from the user's home.\n- [2023-01-20] \"We'd spend hours fishing and just enjoying quality time together.\" \u2014 The user's childhood memories at the lake town include long fishing trips and quality time with their dad.\n- [2023-01-20] \"I think going back there will help me process my emotions and remember the good times with him, especially since the 10-year anniversary of his passing is coming up soon.\" \u2014 The trip is timed to help process grief around the fa"
+    }
+  ],
+  "held": [
+    {
+      "qid": "41698283",
+      "qtype": "knowledge-update",
+      "q": "What type of camera lens did I purchase most recently?",
+      "gold": "a 70-200mm zoom lens",
+      "a": "According to your memory, the most recent camera lens you purchased is a 50mm prime lens.",
+      "ok": false,
+      "reason": "0/3 \u00b7 The model answer contradicts the gold answer: gold states a 70-200mm zoom lens, while the model answered 50mm prime lens.",
+      "pack_head": "Trips\n- [2023-06-13] \"I'm actually staying in Shinjuku\" \u2014 The user is staying in Shinjuku during their Tokyo visit.\n- [2023-06-13] \"I'll definitely check out Yakiniku Jumbo Han.\" \u2014 The user plans to check out Yakiniku Jumbo Han in Shinjuku.\n- [2023-06-13] \"I'm planning to spend a few days in Tokyo, then head to Kyoto for a few days, and finally end my trip in Osaka.\" \u2014 The user plans an itinerary: Tokyo \u2192 Kyoto \u2192 Osaka.\n- [2023-06-13] (paraphrase) \u2014 The user is planning to visit Tokyo in March and asked about best times to visit attractions to avoid crowds.\n- [2023-06-13] (paraphrase) \u2014 The user is considering guided tour companies like Intrepid Travel and G Adventures but isn't sure about committing to a group tour.\n- CURRENT STATE: user intends to visit Tokyo (staying in Shinjuku), Kyoto"
+    },
+    {
+      "qid": "db467c8c",
+      "qtype": "knowledge-update",
+      "q": "How long have my parents been staying with me in the US?",
+      "gold": "nine months",
+      "a": "They've been staying with you for nine months.",
+      "ok": true,
+      "reason": "3/3 \u00b7 Model answer restates the gold answer exactly and matches the duration 'nine months'.",
+      "pack_head": "Memory Pack \u2014 organized by topical entities. Each entity shows a dated timeline: original bullet with date + verbatim quote or \u201c(paraphrase)\u201d tag, then a single-sentence normalized fact. After each timeline is one-line CURRENT STATE per rule (B).\n\nTrips & Travel\n- [2023-07-15] \"I'm planning a trip to Miami and I'm thinking of redeeming my Delta SkyMiles for a free flight.\" \u2014 You plan to redeem Delta SkyMiles for a Miami trip.\n- [2023-07-15] (paraphrase) You asked to check availability of flights from Boston to Miami in March and expressed interest in a non-stop on March 12. \u2014 You asked about BOS\u2013MIA flight availability, interested in nonstop on Mar 12.\n- [2023-07-15] (paraphrase) You asked for more details about the aircraft and in-flight amenities for Delta Flight 1441 (BOS-MIA non-stop o"
+    },
+    {
+      "qid": "c2ac3c61",
+      "qtype": "multi-session",
+      "q": "How many online courses have I completed in total?",
+      "gold": 5,
+      "a": "From the provided memory: 3 Coursera courses + 2 edX courses = 5 courses total.",
+      "ok": true,
+      "reason": "3/3 \u00b7 The model's calculation matches the gold total: 3 Coursera + 2 edX = 5 courses.",
+      "pack_head": "Trips & Travel\n- [2023-05-20] \"I will leave my pet snake at home then.\" \u2014 I will leave my pet snake at home for the camping trip in Virginia's natural areas.\n  - Normalized: For the Virginia natural-areas camping trip, the user will leave their pet snake at home.\n- [2023-05-21] \"I'm planning a trip to Ireland for the summer solstice festival in June.\" \u2014 I am planning a trip to Ireland for the summer solstice festival in June.\n  - Normalized: The user plans to travel to Ireland to attend a summer solstice festival in June.\n- [2023-05-20] \"I'm excited to visit the National Library of Ireland and the Irish Family History Centre in Dublin to learn more.\" \u2014 I'm planning to visit those Dublin institutions to research heritage.\n  - Normalized: The user plans to visit the National Library of Irela"
+    },
+    {
+      "qid": "gpt4_2f91af09",
+      "qtype": "multi-session",
+      "q": "How many total pieces of writing have I completed since I started writing again three weeks ago, including short stories, poems, and pieces for the writing challenge?",
+      "gold": "23",
+      "a": "From the memory:\n\n- Poems: 17 (written in the past two weeks \u2014 2023-05-21)\n- Short stories: 5 (as of 2023-05-28)\n- Writing-challenge pieces: 1 (\"The Smell of Old Books\" for last week's prompt \u2014 2023-05-30)\n\nTotal = 17 + 5 + 1 = 23 pieces.",
+      "ok": true,
+      "reason": "3/3 \u00b7 The model's totals (17 poems + 5 short stories + 1 challenge piece = 23) match the gold answer.",
+      "pack_head": "Trips\n- [2023-05-22 09:27] (paraphrase) \"Planning a trip to California and asks for good hiking trails in the Bay Area and says they have a few on their list and would love more suggestions.\" \u2014 User planning a California trip and seeking Bay Area hiking suggestions.\n- [2023-05-22 09:27] (paraphrase) \"Considering buying a portable hammock for hikes and asks for lightweight, compact brands or models.\" \u2014 User considering a portable hammock for hikes.\n- [2023-05-22 09:27] (paraphrase) \"Considering buying a bike rack for a new bike and asks for sturdy, easy-to-install brands or models.\" \u2014 User considering a bike rack for a new bike.\n- [2023-05-22 09:27] (paraphrase) \"Has just moved to a new apartment and has been meaning to get a bike rack to explore the city on a new bike.\" \u2014 User recently mov"
+    },
+    {
+      "qid": "e48988bc",
+      "qtype": "single-session-assistant",
+      "q": "I was looking back at our previous conversation about environmentally responsible supply chain practices, and I was wondering if you could remind me of the company you mentioned that's doing a great job with sustainability?",
+      "gold": "Patagonia",
+      "a": "I don't know \u2014 the memory context doesn't include any earlier mention of a specific company doing sustainability or environmentally responsible supply chain practices.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold answer is 'Patagonia' but model claimed it didn't know and said no company was mentioned. That contradicts the gold answer.",
+      "pack_head": "Memory pack \u2014 organized by topical entities. Each entity has a dated timeline: each bullet shows the original session date and the verbatim quote (or \u201c(paraphrase)\u201d when original was paraphrase), followed by one-sentence normalized fact. After each entity timeline is a one-line CURRENT STATE summary following rule (B).\n\n1) Books & Audiobooks\n- [2023-05-20] \"I'm looking for some book recommendations.\" (Paraphrase)\n  Normalized: The user asked for book recommendations.\n- [2023-05-20] \"I just started listening to \\\"The Hitchhiker's Guide to the Galaxy\\\" by Douglas Adams today\"\n  Normalized: The user began listening to The Hitchhiker's Guide to the Galaxy (audiobook) on that session day.\n- [2023-05-20] (paraphrase)\n  Normalized: The user is enjoying Douglas Adams's humor and wit.\n- [2023-05-20"
+    },
+    {
+      "qid": "5809eb10",
+      "qtype": "single-session-assistant",
+      "q": "I'm looking back at our previous conversation about the Bajimaya v Reward Homes Pty Ltd case. Can you remind me what year the construction of the house began?",
+      "gold": "2014.",
+      "a": "I don't know. The memory context doesn't include any details about the Bajimaya v Reward Homes Pty Ltd case or the year the house construction began.",
+      "ok": false,
+      "reason": "0/3 \u00b7 The gold answer states the construction began in 2014. The model answered 'I don't know,' which contradicts the gold information.",
+      "pack_head": "Trips\n- [2023-05-20 01:42] \"Which one do you think is a must-try?\" \u2014 (paraphrase) The user asked which activity in the Natural Park of the Moncayo mountain in Arag\u00f3n is a must-try. Normalized: User planned activities in Natural Park of Moncayo (Arag\u00f3n) and asked which is a must-try.\n- [2023-05-23] \"I'm planning a 5-day trip to Japan\" \u2014 Normalized: User is planning a 5-day trip to Japan.\n- [2023-05-23] \"I packed 5 shirts for the 5-day trip to Paris\" \u2014 Normalized: On a past Paris 5-day trip the user packed 5 shirts.\n- [2023-05-23] (paraphrase) The user plans to pack more thoughtfully and pack spring-appropriate, versatile clothes for Japan. Normalized: User plans versatile spring packing for Japan.\n- [2023-05-23] \"I'm planning to visit the Fushimi Inari shrine in Kyoto\" \u2014 Normalized: User in"
+    },
+    {
+      "qid": "afdc33df",
+      "qtype": "single-session-preference",
+      "q": "My kitchen's becoming a bit of a mess again. Any tips for keeping it clean?",
+      "gold": "The user would prefer responses that acknowledge and build upon their existing efforts to organize their kitchen, such as utilizing their new utensil holder to keep countertops clutter-free. They would also appreciate tips that address their concern for maintaining their granite surface, particularly around the sink area. Preferred responses would provide practical and actionable steps to maintain cleanliness, leveraging the user's current tools and setup. They might not prefer generic or vague suggestions that do not take into account their specific kitchen setup or concerns.",
+      "a": "I don't have any stored info about your kitchen habits or layout, so I can't give personalized tips. General suggestions:\n\n- Clean as you go: wash or at least rinse dishes and utensils while cooking.\n- Do a quick 10\u201315 minute tidy each evening: clear counters, load dishwasher, wipe surfaces.\n- Keep essentials accessible (dish soap, sponge, paper towels) and store nonessentials out of sight to reduce clutter.\n- Use bins/containers for pantry items and a labeled spot for frequently used tools.\n- Empty trash/recycling regularly and keep a small counter trash bin while cooking.\n- Set a weekly deeper-clean routine: fridge check, oven/stovetop, mop floors, wipe cabinet fronts.\n\nIf you want tailored tips, tell me about your kitchen layout, busiest clutter sources, and what cleaning supplies/tools you have.",
+      "ok": false,
+      "reason": "0/3 \u00b7 The gold expects acknowledging and building on the user's existing efforts (e.g., new utensil holder) and addressing granite surface concerns near the sink; the model gave generic tips and stated it had no stored info, failing to tailor advice or reference the user's tools and granite-specific care.",
+      "pack_head": ""
+    },
+    {
+      "qid": "75f70248",
+      "qtype": "single-session-preference",
+      "q": "I've been sneezing quite a bit lately. Do you think it might be my living room?",
+      "gold": "The user would prefer responses that consider the potential impact of their cat, Luna, and her shedding on their sneezing, as well as the recent deep clean of the living room and its possible effect on stirring up dust. They might not prefer responses that fail to take into account these specific details previously mentioned, such as generic suggestions or unrelated factors.",
+      "a": "I don't know \u2014 your memories don't mention allergens, living-room conditions, or recent changes at home that could cause sneezing. \n\nIf you want, tell me about things in your living room (e.g., recent cleaning, new plants, pets spending more time there, dust, mold, candles/incense, HVAC filters, or opened windows) and any other symptoms; I can suggest likely causes and simple checks to try.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Model answer fails to consider the specific known details (the cat Luna and recent deep clean) the user prefers included. Instead it asks for info and states memories don't mention allergens, which ignores the instruction to address Luna and the deep clean as likely factors.",
+      "pack_head": "Trips & Travel \u2014 timeline\n- [2023-05-23 06:55] \"I'm planning a trip to Europe this summer and I'm trying to decide between Lufthansa and Norwegian Air.\" \u2192 You are planning a trip to Europe this summer and choosing between Lufthansa and Norwegian Air.\n- [2023-05-23 06:55] \"I've been tracking prices on Google Flights and Skyscanner, and Lufthansa seems like a good option at $850 return from NY to Frankfurt.\" \u2192 You tracked fares and found a Lufthansa round-trip fare of $850 from NY to Frankfurt.\n- [2023-05-23 06:55] \"I've been tracking prices for a while, and they seem to be around the same range. I'm pretty flexible with my travel dates, but I do want to travel during the summer.\" \u2192 You have been tracking fares, prices are stable, you are flexible on dates but want to travel in summer.\n- [20"
+    },
+    {
+      "qid": "ad7109d1",
+      "qtype": "single-session-user",
+      "q": "What speed is my new internet plan?",
+      "gold": "500 Mbps",
+      "a": "I don't know. The memory context doesn't include any details about your internet plan or its speed.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold answer states a specific speed (500 Mbps). Model answered 'I don't know' claiming memory lacks details, which contradicts the gold answer.",
+      "pack_head": "Memory pack \u2014 organized by topical entities. Each entity shows a dated timeline: the original bullet (with date and verbatim quote or \u201c(paraphrase)\u201d tag) followed by a one-sentence normalized fact. After the timeline, a one-line CURRENT STATE summary is given following the rule: prefer the most recent explicit user statement for definitive values; if none, mark CONFLICTING with listed differing dated values.\n\n1) Movies & TV (viewing, opinions)\n- [2023-05-20] \"It was Spider-Man: No Way Home.\"  \n  Normalized: User watched Spider-Man: No Way Home.\n- [2023-05-20] \"The debate was about the handling of the multiverse concept and how it affected the storyline.\"  \n  Normalized: User debated how the film handled the multiverse and its effect on story.\n- [2023-05-20] (paraphrase) User's friend thoug"
+    },
+    {
+      "qid": "c14c00dd",
+      "qtype": "single-session-user",
+      "q": "What brand of shampoo do I currently use?",
+      "gold": "Trader Joe's",
+      "a": "I don't know \u2014 your memory context doesn't say which shampoo brand you currently use.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Gold answer specifies 'Trader Joe's' but model replied that it doesn't know; that contradicts the gold label.",
+      "pack_head": "Trips\n- [2023-05-20] (paraphrase) \"Requests information on safety measures for COVID-19 at trending post-pandemic travel destinations for digital nomads.\" \u2014 User asked for COVID-19 safety measures at popular post-pandemic travel destinations for digital nomads.\n- [2023-05-20] (paraphrase) \"Asks for recommendations of specific accommodations or airlines with particularly good COVID-19 safety measures for traveling to the listed destinations.\" \u2014 User asked for accommodations/airlines with strong COVID-19 safety measures.\n- [2023-05-29 10:11] \"I'm planning a trip to Boston and was wondering if you could recommend some good restaurants in the city?\" \u2014 User is planning a trip to Boston and requested restaurant recommendations.\n- [2023-05-29 10:11] (paraphrase) \"User received Boston restaurant s"
+    },
+    {
+      "qid": "gpt4_1e4a8aeb",
+      "qtype": "temporal-reasoning",
+      "q": "How many days passed between the day I attended the gardening workshop and the day I planted the tomato saplings?",
+      "gold": "6 days. 7 days (including the last day) is also acceptable.",
+      "a": "The workshop was on 2023-04-15 and you planted the tomato saplings on 2023-04-21 \u2014 6 days passed.",
+      "ok": true,
+      "reason": "3/3 \u00b7 Answer states the dates and computes a 6-day difference, matching the gold (6 days). The alternative inclusive 7-day phrasing is acknowledged by gold but not required.",
+      "pack_head": "Memory Pack \u2014 organized by topical entities. Each dated timeline bullet shows the original session date and the verbatim quote (or \u201c(paraphrase)\u201d tag) followed by a one-sentence normalized fact. After each entity timeline there is a one-line CURRENT STATE summary following rule (B).\n\nTrips & Travel\n- [2023-04-15] \"I'm planning a business trip to Chicago and looking for hotel recommendations. What are some good options in the downtown area?\" \u2014 User planned a business trip to Chicago and asked for downtown hotel recommendations.\n- [2023-04-15] (paraphrase) \"Anyway, I'm thinking of planning a trip to New York City soon. Do you have any hotel recommendations in Midtown?\" \u2014 User planned a trip to New York City and asked for Midtown hotel recommendations.\n- [2023-04-21] \"I\u2019m travelling from Irel"
+    },
+    {
+      "qid": "gpt4_d6585ce8",
+      "qtype": "temporal-reasoning",
+      "q": "What is the order of the concerts and musical events I attended in the past two months, starting from the earliest?",
+      "gold": "The order of the concerts I attended is: 1. Billie Eilish concert at the Wells Fargo Center in Philly, 2. Free outdoor concert series in the park, 3. Music festival in Brooklyn, 4. Jazz night at a local bar, 5. Queen + Adam Lambert concert at the Prudential Center in Newark, NJ.",
+      "a": "From the memory timeline (past two months before 2023-04-22), the concerts/events you attended in chronological order from earliest to latest are:\n\n1. Billie Eilish concert at the Wells Fargo Center in Philadelphia (with your sister) \u2014 2023-03-18  \n2. Free outdoor concert series in the park (discovered new talent) \u2014 2023-03-25  \n3. Music festival in Brooklyn (saw Glass Animals) \u2014 2023-04-01  \n4. Jazz night at a local bar \u2014 2023-04-08  \n5. Queen with Adam Lambert at the Prudential Center in Newark, NJ (with your parents) \u2014 2023-04-15\n\nIf you want these grouped by genre or with notes (who attended, highlights), I can add that.",
+      "ok": false,
+      "reason": "0/3 \u00b7 Model added specific dates and extra details not present in the gold answer. While the event order matches the gold, the model introduced fabricated dates and attendee details; the gold simply listed the five events without dates or such specifics.",
+      "pack_head": "Memory Pack \u2014 organized by topical entities. Each entity shows a dated timeline with the original quoted or (paraphrase) phrasing and a one-sentence normalized fact. After each timeline is a one-line CURRENT STATE summary per rule (B). Numeric aggregates/computations (rule C) are labeled COMPUTED when possible.\n\n1) Trips & Travel (hotels, recent trips, planned trips)\n- [2023-03-21] \"I'm planning a business trip to New York next week and I want to make sure I pack everything I need.\" (paraphrase) \u2014 The user is planning a business trip to New York next week and asked for a packing list for a formal event.\n- [2023-03-21] \"I still remember my last business trip to Chicago when I forgot to pack a belt, and it was a real hassle.\" \u2014 The user previously forgot to pack a belt on a business trip to "
+    }
+  ],
+  "secs": 9164
+}

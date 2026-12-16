@@ -1,4 +1,13 @@
-# Shape of Memory — filming & editing kit (2026-07-09, updated 07-22)
+# Shape of Memory — filming & editing kit (2026-07-09, updated 07-22; superseded for v2 on 08-04)
+
+**2026-08-04 — THE SCRIPT IS `research/content/video-script-how-ai-learns.md`** — full ~42-min
+word-for-word spoken script ("How AI Actually Learns"): RSI/autoresearch cold open and payoff,
+three-tiers-of-learning spine, from-scratch build-up, live memory-lab beats
+(`demos/03-memory-lab/memory_lab.ipynb`, committed run), numbers-with-caveats and do-not-say
+appendix baked in, end-card link list by effort, primary sources appendix. Frontier grounding in
+`research/lit-review/2026-08-04-frontier-sync-and-grounding.md`. (The interim
+`video-v2-blueprint.md` is superseded by the script; v1 shape-of-memory script remains a separate
+shippable 20-min cut.)
 
 **FULL SCRIPT (use this, not the essay, as the spoken backbone): `research/content/video-script-shape-of-memory.md`** — zero-to-expert walk of every method with [SHOW] cues, timings, per-method implement-it steps, and the two framing corrections baked in (read/write = economics not ceiling; stores-knowledge vs learns-process). Map + buyer's guide revamped 07-22: map nodes now carry ◆/⚙ badges and "run it yourself" setups; guide has the play-along repo table (§6).
 

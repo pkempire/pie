@@ -113,3 +113,36 @@ Benchmarks to target: TicToc, STALE (5–8% headroom), StudyBench, HaluMem. Not 
 Real-and-ran vs dead is in [[project-assets]]. Newly surfaced as *real and undervalued*: the survival-
 function clock (A1), the learnable-dedup ops (A4), temporal-as-query (A3), architect discovery+critic.
 Newly confirmed *dead/overfit*: write-RL smokes (zero signal), GEPA 0.6→0.8 (n=5), PIE-KG as SOTA backend.
+
+## G. Update 2026-07-09 (P1 lands · self-improvement loops falsified · survey-table intake)
+- **Ceiling row landed (P1.1):** full-context oracle **73.3%** on the paired 30 (LME-S, 4k, gpt-5-mini, triple-judge). Ladder: Mastra-replica 26.7% (prompts-transplant) / 30% (full-pipeline, full-credit) < pack 40.0 < RAG 56.7 < hybrid 60.0 < oracle 73.3 → RAG = 77% of ceiling, hybrid = 82%, pack = 55%. Pack's 0% on temporal-reasoning + assistant-side is the clock thesis showing up inside our own compiler (map/reduce loses time-ordering).
+- **Both self-improvement loop styles falsified at n=12/12, single seed** (`ctxpack/results/lme_writer`, `lme_rules`): whole-prompt writer mutation → held-out 66.7→25→0→33→25, never beats iter 0; gated rule accretion → train +25pp at iter 1 (admits R1-R2 atomicity/no-inference, rejects all 7 later proposals) while held-out decays 58.3→50→41.7 monotonically. Gated admission prevents collapse but nothing generalizes at this n. Confirms C4: below ~n=100 paired, "self-evolution" is noise-fitting. Statistical admission (McNemar on paired samples) before any evolution headline.
+- **Survey-table intake (2026-07-09):** a 7-hypothesis "breakthrough" list (unified loops / MoE experts / self-evolving RL / sleep consolidation / cross-trajectory abstraction / latent memory / multi-agent memory) mapped onto the program, not pivoted to. Rows 1/3/4/5 = P1–P4 with our receipts; row 6 (cache tier) = real white space → Cartridges-on-ledger queued after P4 v0; row 2 → P4's per-corpus adapters are the deployable MoE simplification (routing free; novelty-triggered growth = continual chapter; adapter composition = CONTRACT property 7); row 7 deferred (multi-writer provenance harvested as ledger constraint). The table's blind spots = the referee and the clock — the two moats. Spec of "learns from experience" = `docs/CONTRACT.md`.
+- Verify item: `mempol/ledger/` shows schema but no populated .db in the 07-09 checkout — the "541 artifacts ingested" state may be cleaned or elsewhere; re-ingest before relying on it.
+
+## I. Update 2026-08-04 — frontier sync, content v2, memory-lab demo
+- **The field shipped our theses**: OpenAI "Dreaming" (June 2026) = background consolidation with
+  time-aware memory rewriting as the headline feature. No lab ships weight-level per-user learning
+  (verified by absence). Google Nested Learning/Hope (NeurIPS 2025) = the architecture-level CL bet.
+  Differentiators sharpen to: learned consolidation, learned clock, per-op credit. Full sync +
+  Rosetta table (our terms ↔ canonical CL/CoALA/survey vocabulary):
+  `research/lit-review/2026-08-04-frontier-sync-and-grounding.md`.
+- **Anchor paper found**: arXiv:2607.07847 "When Does Continual Learning Require Learning?" — one
+  protocol over GEPA/ACE/SFT/SDFT/GRPO/SDPO/Cartridges/TTT; conclusion = different change types
+  need different tiers = our placement law with independent receipts. Build against it.
+- **Eval-honesty is now literature**: MemDelta 2606.29914 (embedder swap = 6.2pp), Veracium
+  2607.21962 (ranking inverts with horizon), InMind 2607.24368 (implicit-association blind spot,
+  84%→≤14.4%), MEMPROBE 2606.24595 (memoryless floor saturates tasks), Manufactured Confidence
+  2606.29279 (extraction upgrades hedges to facts). Our house rules are now citable.
+- **New demo 03 (memory-lab)**: `demos/03-memory-lab/memory_lab.ipynb` — 6 approaches × 14
+  questions × 6 types, one corpus, deterministic scorer, token ledger, accuracy-vs-cost chart;
+  ran end-to-end (~$0.05). Extraction 0/4 on as-of-past *in principle*; timeline replay 4/4;
+  studied cheatsheet competes on all types at max read cost. Illustrative n=14, says so.
+- **Content v2**: `research/content/video-v2-blueprint.md` — 35–45-min memory+CL cut, 4 acts,
+  L0–L9 concept ladder, 12 paper-on-screen segments, verified OSS run-it-yourself table
+  (via GitHub API), buyer's-guide value implicit per-method. FILMING.md points to it; v1 script
+  remains the 20-min fallback.
+
+## H. Reclassification 2026-07-09 — the two big "negative results" were broken setups
+- **PIE 46.2% was an invalid test.** Code-read found: `pie_provider.py` ingested every entity with `timestamp=0` (temporal machinery unplugged), `hybrid_retriever.py:210` called nonexistent `gpt-5.4` (silent fallback killed decomposition), extraction merged entities across speakers, `now` never reached retrieval/context. Fixed: session-date parsing, model name, speaker guard + speaker preservation. Post-fix smoke (n=12, fresh ingest, `--cache-dir none`): 8/12 overall, 5/7 temporal; both failures are duration-arithmetic = the still-unwired `now`. Next: wire `now` through `_retrieve_entities_for_question` + `_compile_temporal_context`, add graph expansion to pie_temporal, then n=100.
+- **write-RL zero-signal was a starved env, not idea death.** Policy saw no prior turns, `existing_entities_summary=""` hardcoded (write_env.py:384 — dedup impossible → noop optimal), battery hidden; cost 0.001/op swamped judge-quantized deltas; cf guards failed silently. Fixed: cost→0.0001, noop-only→−0.02 (env pre-filters to write-demanding turns), loud guard warnings. The real build: populate entity summaries + prior turns in datum construction. Signal bar: std_reward>0.01, ≥3/5 datums with group variance.

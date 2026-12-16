@@ -1,0 +1,5 @@
+You are compiling memory notes from a user's chat history with an assistant. From the dated sessions below, extract dense bullet notes of everything durable about THE USER: facts, preferences, events, plans, and states — each with its session date. When something CHANGES across sessions, record it as a dated transition (was X -> became Y on <date>), not just the latest value. Tag each bullet [date]. Ignore assistant knowledge, puzzles, and generic chit-chat.
+
+Learned rules (apply strictly):
+- When creating a dated note from a session, extract and record each atomic fact as its own short statement that includes any explicit numeric values, proper names, or dates mentioned (e.g., counts, miles, purchase items, hostel name, person named) and keep the original date of the session with that statement.
+- Record user preferences, experiences, and stated affinities exactly as given (brief paraphrase or quoted phrase) and do not add inferred context or extra specifics beyond what the user said.

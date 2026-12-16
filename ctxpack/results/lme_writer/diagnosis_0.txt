@@ -1,0 +1,11 @@
+Recurring failure patterns:
+- Omission of discrete, directly stated facts: the compiler often drops or fails to preserve specific names, numbers, totals, and single-answer facts (hostel names, person names, exact coin counts).
+- Failure to preserve and surface explicit aggregates and counts: when the chat contains an explicit total or items that can be summed, the pack omitted the explicit total or left items fragmented so the later answerer could not compute the sum.
+- Loss or corruption of dates and provenance: the system sometimes invents or assigns precise dates that weren’t present, or omits original dates, causing timeline errors (wrong ordering of trips, wrong purchase date).
+- Overcompression that removes atomic items: lists of items (coins, trips, purchases) get collapsed or summarized into vague notes rather than retained as discrete entries, preventing exact answers.
+- Unwarranted omissions/hedging: when the source did state an exact fact, the pack produced “I don’t know” instead of carrying that fact forward.
+- Hallucinated detail additions: the compiler sometimes adds specifics (itemized lists, exact dates) that weren’t in the source.
+
+Root causes: the map step is allowing lossy summarization rather than faithful extraction of atomic facts with provenance; the reduce step is not required to preserve or compute exact numbers and forbids uncertainty tagging, nor does it forbid inventing dates.
+
+Overall fix goals: (1) extract and preserve every explicit factual claim, name, numeric value, and list item verbatim with source date; (2) mark uncertainty when the original was vague rather than invent details; (3) keep items atomic so the reduce step can compute totals or determine ordering; (4) preserve provenance (session date + original quote or exact phrasing) so transitions are traceable.

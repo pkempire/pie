@@ -207,7 +207,7 @@ class HybridRetriever:
                         "content": f"Intent: {query[:600]}",
                     },
                 ],
-                model="gpt-5.4",
+                model="gpt-4o",
                 json_mode=True,
             )
             _c = result["content"]

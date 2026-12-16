@@ -899,6 +899,13 @@ def _apply_extraction_to_world_model(
         # Exact name match only (case-insensitive via find_by_name)
         existing = wm.find_by_name(name)
 
+        # Never merge across speakers: "Caroline's running" ≠ "Melanie's running".
+        if existing and isinstance(state, dict) and isinstance(existing.current_state, dict):
+            old_sp = str(existing.current_state.get("speaker", "")).strip().lower()
+            new_sp = str(state.get("speaker", "")).strip().lower()
+            if old_sp and new_sp and old_sp != new_sp:
+                existing = None
+
         if existing:
             wm.update_entity_state(
                 entity_id=existing.id,
@@ -929,9 +936,12 @@ def _apply_extraction_to_world_model(
             what_changed = change.get("what_changed", "")
             is_contradiction = change.get("is_contradiction", False)
             trigger = f"{what_changed}: '{change.get('old_state', '')}' → '{new_state_val}'"
+            new_state = {"description": str(new_state_val)}
+            if isinstance(existing.current_state, dict) and existing.current_state.get("speaker"):
+                new_state["speaker"] = existing.current_state["speaker"]
             wm.update_entity_state(
                 entity_id=existing.id,
-                new_state={"description": str(new_state_val)},
+                new_state=new_state,
                 source_conversation_id=convo_id,
                 timestamp=timestamp,
                 trigger_summary=trigger,

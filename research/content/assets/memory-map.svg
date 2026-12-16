@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <style>
+      .mono{font-family:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace}
+      .ink{fill:#171a1f}.ink2{fill:#565b64}.ink3{fill:#878c96}
+      .teal{fill:#0d8a77}.rose{fill:#bd3356}.amber{fill:#a2680b}
+    </style>
+  </defs>
+
+  <!-- background -->
+  <rect width="1920" height="1080" fill="#eef0ec"/>
+
+  <!-- ================= HEADER ================= -->
+  <text x="70" y="78" class="mono ink2" font-size="19" letter-spacing="3">WORKING MEMORY — FIELD MAP №1</text>
+  <text x="1850" y="78" class="mono ink3" font-size="17" letter-spacing="1.5" text-anchor="end">VERIFIED AUG 2026 · SOURCE ON EVERY NODE</text>
+  <text x="70" y="148" class="ink" font-size="66" font-weight="800" letter-spacing="-1.5">The Shape of Memory</text>
+  <text x="70" y="188" class="ink2" font-size="24">Where AI keeps what it learns: <tspan font-weight="700" class="ink">where</tspan> knowledge lives × <tspan font-weight="700" class="ink">when</tspan> you pay to organize it.</text>
+
+  <!-- legend -->
+  <g font-size="17">
+    <rect x="1210" y="128" width="16" height="16" rx="3" fill="#0d8a77"/>
+    <text x="1234" y="142" class="ink2">any model — closed API works</text>
+    <circle cx="1218" cy="166" r="8" fill="none" stroke="#bd3356" stroke-width="3.5"/>
+    <text x="1234" y="172" class="ink2">model internals — self-host</text>
+    <path d="M1210 188 h16 v16 h-16 z" fill="none" stroke="#a2680b" stroke-width="2.5"/>
+    <path d="M1210 188 l16 16 h-16 z" fill="#a2680b"/>
+    <text x="1234" y="202" class="ink2">open weights — must train</text>
+    <text x="1490" y="142" class="mono ink3" font-size="15">★ worth knowing by name</text>
+    <text x="1490" y="172" class="mono ink3" font-size="15">access — not merit —</text>
+    <text x="1490" y="196" class="mono ink3" font-size="15">shapes this map</text>
+  </g>
+
+  <!-- ================= GRID FRAME ================= -->
+  <!-- column headers -->
+  <g class="mono" font-size="18" letter-spacing="1.5">
+    <text x="92" y="248" class="ink3" font-size="15">WHERE ↓ / WHEN →</text>
+    <text x="425" y="242" class="ink" font-weight="700">WRITE-TIME</text>
+    <text x="425" y="264" class="ink3" font-size="14" letter-spacing="0">organize at ingest — pay once, amortize</text>
+    <text x="948" y="242" class="ink" font-weight="700">HYBRID</text>
+    <text x="948" y="264" class="ink3" font-size="14" letter-spacing="0">work at both ends</text>
+    <text x="1420" y="242" class="ink" font-weight="700">READ-TIME</text>
+    <text x="1420" y="264" class="ink3" font-size="14" letter-spacing="0">organize at query — keep everything, pay per question</text>
+  </g>
+
+  <rect x="70" y="278" width="1780" height="712" fill="#fcfcfb" stroke="#171a1f" stroke-width="2.5"/>
+
+  <!-- row tints -->
+  <rect x="70" y="278" width="1780" height="212" fill="#a2680b" opacity="0.05"/>
+  <rect x="70" y="490" width="1780" height="128" fill="#bd3356" opacity="0.05"/>
+  <rect x="70" y="618" width="1780" height="372" fill="#0d8a77" opacity="0.05"/>
+  <!-- row separators -->
+  <line x1="70" y1="490" x2="1850" y2="490" stroke="#171a1f" stroke-width="1.4"/>
+  <line x1="70" y1="618" x2="1850" y2="618" stroke="#171a1f" stroke-width="1.4"/>
+  <!-- label column separator -->
+  <line x1="410" y1="278" x2="410" y2="990" stroke="#dcdfe4" stroke-width="1.4"/>
+  <!-- column separators (not through cache span) -->
+  <line x1="890" y1="278" x2="890" y2="490" stroke="#dcdfe4" stroke-width="1.2"/>
+  <line x1="1370" y1="278" x2="1370" y2="490" stroke="#dcdfe4" stroke-width="1.2"/>
+  <line x1="890" y1="618" x2="890" y2="990" stroke="#dcdfe4" stroke-width="1.2"/>
+  <line x1="1370" y1="618" x2="1370" y2="990" stroke="#dcdfe4" stroke-width="1.2"/>
+
+  <!-- ================= ROW HEADERS ================= -->
+  <g>
+    <text x="92" y="330" class="mono amber" font-size="26" font-weight="700">WEIGHTS</text>
+    <text x="92" y="356" class="mono ink3" font-size="14">parameter space</text>
+    <text x="92" y="382" class="ink2" font-size="15">writing: very expensive</text>
+    <text x="92" y="404" class="ink2" font-size="15">reading: free, forever</text>
+    <text x="92" y="432" class="mono amber" font-size="13">◨ open weights — now in reach</text>
+  </g>
+  <g>
+    <text x="92" y="536" class="mono rose" font-size="26" font-weight="700">CACHE</text>
+    <text x="92" y="562" class="mono ink3" font-size="14">state space — KV / recurrent</text>
+    <text x="92" y="588" class="mono rose" font-size="13">◯ model internals (self-host)</text>
+  </g>
+  <g>
+    <text x="92" y="668" class="mono teal" font-size="26" font-weight="700">TOKENS</text>
+    <text x="92" y="694" class="mono ink3" font-size="14">context space</text>
+    <text x="92" y="720" class="ink2" font-size="15">writing: instant</text>
+    <text x="92" y="742" class="ink2" font-size="15">reading: re-paid every call</text>
+    <text x="92" y="770" class="mono teal" font-size="13">■ any model (closed API fine)</text>
+    <text x="92" y="810" class="mono ink3" font-size="13">← the only tier a closed API</text>
+    <text x="92" y="830" class="mono ink3" font-size="13">   lets you build in: everyone</text>
+    <text x="92" y="850" class="mono ink3" font-size="13">   is here. access, not merit.</text>
+  </g>
+
+  <!-- ================= CHIP TEMPLATE (drawn inline) =================
+       chip: w=444 h=50; badge w=100 h=28 -->
+
+  <!-- ===== WEIGHTS · WRITE (3) ===== -->
+  <g transform="translate(428,296)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#a2680b"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">FINE-TUNE</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Continued pretraining</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">the classic baseline · Machine Studying 2026</text>
+  </g>
+  <g transform="translate(428,356)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#a2680b"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">DISTILL</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Context distillation</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">on-policy distillation · Thinking Machines 2025</text>
+  </g>
+  <g transform="translate(428,416)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#a2680b"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">RL-MEM</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">RL memory policies</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">Memory-R1 · Mem-α, 2025 — learns the librarian</text>
+  </g>
+
+  <!-- ===== WEIGHTS · HYBRID (empty) ===== -->
+  <rect x="908" y="296" width="444" height="170" rx="8" fill="none" stroke="#c9ccd2" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="1130" y="374" class="mono ink3" font-size="15" letter-spacing="3" text-anchor="middle">OPEN FRONTIER</text>
+  <text x="1130" y="398" class="mono ink3" font-size="13" text-anchor="middle">the sleep compiler goes here</text>
+
+  <!-- ===== WEIGHTS · READ (1) ===== -->
+  <g transform="translate(1388,296)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#a2680b" stroke-width="1.6"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#a2680b"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">TTT</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Test-time training <tspan class="rose">★</tspan></text>
+    <text x="128" y="42" class="mono ink3" font-size="12">TTT '24 · Titans '25 · Nested Learning/Hope</text>
+  </g>
+  <text x="1388" y="382" class="ink2" font-size="14" font-style="italic">trains itself as it reads — the cell that</text>
+  <text x="1388" y="402" class="ink2" font-size="14" font-style="italic">blurs cache into weights: one continuum</text>
+
+  <!-- ===== CACHE · SPAN (3, horizontal) ===== -->
+  <g transform="translate(428,514)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#bd3356" stroke-width="1.6"/>
+    <rect x="10" y="11" width="116" height="28" rx="6" fill="#bd3356"/>
+    <text x="68" y="30" fill="#fff" class="mono" font-size="13" font-weight="700" text-anchor="middle">CARTRIDGE</text>
+    <text x="138" y="24" class="ink" font-size="18" font-weight="600">Self-study KV <tspan class="rose">★</tspan></text>
+    <text x="138" y="42" class="mono ink3" font-size="12">Hazy Research 2025 — ~39× less memory</text>
+  </g>
+  <g transform="translate(908,514)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#bd3356"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">PREFIX</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Prompt caching</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">vLLM APC · provider caching — ~10× cheaper reads</text>
+  </g>
+  <g transform="translate(1388,514)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#bd3356"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13" font-weight="700" text-anchor="middle">KV-INJECT</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">KV injection / sharing</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">MemOS activation memory · LMCache</text>
+  </g>
+
+  <!-- ===== TOKENS · WRITE (5) ===== -->
+  <g transform="translate(428,636)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#0d8a77"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">RAG</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Vector RAG</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">Lewis et al. 2020 — Mem0, Supermemory, everyone</text>
+  </g>
+  <g transform="translate(428,696)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#0d8a77"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">REFLECT</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Reflection / memory stream</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">Generative Agents 2023 — Mastra OM, Hindsight</text>
+  </g>
+  <g transform="translate(428,756)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#0d8a77" stroke-width="1.6"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#0d8a77"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">SLEEP</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Sleep-time consolidation <tspan class="rose">★</tspan></text>
+    <text x="128" y="42" class="mono ink3" font-size="12">Letta 2025 — shipped as OpenAI "Dreaming" 2026</text>
+  </g>
+  <g transform="translate(428,816)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#0d8a77"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">SKILLS</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Skill libraries — code as memory</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">Voyager 2023 — runs without re-entering the model</text>
+  </g>
+  <g transform="translate(428,876)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#0d8a77"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">GRAPH</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Knowledge-graph memory</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">GraphRAG '24 · temporal: Zep/Graphiti '25</text>
+  </g>
+
+  <!-- ===== TOKENS · HYBRID (2) ===== -->
+  <g transform="translate(908,636)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#0d8a77"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">MemGPT</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Self-editing / paging</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">Packer et al. 2023 — Letta, ChatGPT/Claude memory</text>
+  </g>
+  <g transform="translate(908,696)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#0d8a77"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">NOTES</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Atomic notes / Zettelkasten</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">A-Mem 2025 — interlinked evolving notes</text>
+  </g>
+
+  <!-- ===== TOKENS · READ (3) ===== -->
+  <g transform="translate(1388,636)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4" stroke-dasharray="5 4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#0d8a77"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">WIKI</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Agent-maintained wiki</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">CLAUDE.md · AGENTS.md — the one everyone uses</text>
+  </g>
+  <g transform="translate(1388,696)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#0d8a77"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">RLM</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Recursive reconstruction</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">RLM 2025 — re-read the raw log on demand</text>
+  </g>
+  <g transform="translate(1388,756)">
+    <rect width="444" height="50" rx="8" fill="#fcfcfb" stroke="#dcdfe4"/>
+    <rect x="10" y="11" width="106" height="28" rx="6" fill="#0d8a77"/>
+    <text x="63" y="30" fill="#fff" class="mono" font-size="13.5" font-weight="700" text-anchor="middle">aRAG</text>
+    <text x="128" y="24" class="ink" font-size="18" font-weight="600">Agentic RAG</text>
+    <text x="128" y="42" class="mono ink3" font-size="12">Self-RAG 2023 → deep-research products</text>
+  </g>
+
+  <!-- ================= FOOTER ================= -->
+  <text x="70" y="1032" class="mono ink2" font-size="17">every memory system = <tspan font-weight="700" class="ink">which tier</tspan> × <tspan font-weight="700" class="ink">when you organize</tspan> — write cost ⇄ read cost, an economic decision per fact</text>
+  <text x="1850" y="1032" class="mono ink3" font-size="15" text-anchor="end">Working Memory · github.com/pkempire/pie</text>
+  <text x="70" y="1058" class="mono ink3" font-size="13.5">honest edges: TTT/Hope blur cache↔weights into one update-frequency continuum · the map is model-centric — KGs, DBs, other agents re-enter as tokens; executed skills are the one outside channel</text>
+</svg>
